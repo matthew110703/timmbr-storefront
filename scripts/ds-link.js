@@ -22,13 +22,14 @@ const YALC_EXEC = fs.existsSync(localYalcCmd)
   : "pnpm exec yalc";
 
 const CANONICAL_VERSIONS = {
-  "@timmbr/ui": "1.11.0",
-  "@timmbr/motion": "1.2.4",
+  "@timmbr/ui": "1.17.6",
+  "@timmbr/motion": "1.2.6",
   "@timmbr/theme": "1.3.0",
-  "@timmbr/icons": "1.6.0",
-  "@timmbr/hooks": "1.1.0",
+  "@timmbr/icons": "1.7.0",
+  "@timmbr/hooks": "1.3.0",
   "@timmbr/utils": "1.6.0",
-  "@timmbr/auth": "1.2.1",
+  "@timmbr/auth": "1.4.7",
+  "@timmbr/cms": "1.0.2",
   "@timmbr/payments": "1.0.0",
 };
 

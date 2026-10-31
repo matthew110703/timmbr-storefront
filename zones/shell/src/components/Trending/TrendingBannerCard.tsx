@@ -44,7 +44,7 @@ export const TrendingBannerCard: React.FC<TrendingBannerCardProps> = ({
 
       {/* Centered SHOP NOW CTA Link */}
       <div className="absolute bottom-6 sm:bottom-8 inset-x-0 flex items-center justify-center">
-        <span className="font-sans font-bold text-xs sm:text-sm tracking-[2.5px] uppercase text-white border-b-2 border-white pb-0.5 transition-all group-hover:tracking-[3px] group-hover:opacity-90">
+        <span className="font-display! font-normal text-xs sm:text-sm tracking-[2.5px] uppercase text-white border-b-2 border-white pb-0.5 transition-all group-hover:tracking-[3px] group-hover:opacity-90">
           {ctaLabel}
         </span>
       </div>

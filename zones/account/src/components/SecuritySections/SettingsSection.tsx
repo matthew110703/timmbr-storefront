@@ -4,6 +4,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  Heading,
   DataList,
   DataListAction,
   DataListItem,
@@ -27,7 +28,11 @@ export function SettingsSection({
     <Card asChild sectioned padding="default">
       <section aria-labelledby={headingId}>
         <CardHeader divider>
-          <CardTitle id={headingId}>{title}</CardTitle>
+          <CardTitle asChild>
+            <Heading level={6} font="sans" id={headingId}>
+              {title}
+            </Heading>
+          </CardTitle>
           {description && <CardDescription>{description}</CardDescription>}
         </CardHeader>
         <DataList divided inset="default">

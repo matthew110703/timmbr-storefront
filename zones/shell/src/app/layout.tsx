@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Manrope, Outfit } from "next/font/google";
-import { TimmbrConfigProvider, Container, ZoneProgress } from "@timmbr/ui";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { getCategoryTree } from "@/lib/api/categories";
-import { toNavTree } from "@/lib/category-nav";
+import { GlobalFooter, GlobalHeader } from "@timmbr/cms";
+import { TimmbrConfigProvider, ZoneProgress } from "@timmbr/ui";
+import { getLandingSaleBanner } from "@/lib/api/cms";
 import { AuthModalHost } from "@timmbr/auth";
 import { FALLBACK_AUTH_BANNER } from "@/lib/auth/server";
+import { ShellSaleBanner } from "@/components/Header/ShellSaleBanner";
+import { ASSETS } from "../../public";
 import "./globals.css";
 import { strings } from "./strings";
 
@@ -41,8 +41,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Header menu + footer "Shop" links; cached, and [] if core is unreachable.
-  const categories = toNavTree(await getCategoryTree());
+  const saleBanner = await getLandingSaleBanner();
 
   return (
     <html
@@ -54,13 +53,22 @@ export default async function RootLayout({
       <body className="flex min-h-screen flex-col">
         <TimmbrConfigProvider config={{ theme: { mode: "light" } }}>
           <ZoneProgress />
-          <Header categories={categories} />
-          <main className="flex-1">
-            <Container maxWidth="2xl" padded>
-              {children}
-            </Container>
-          </main>
-          <Footer categories={categories} />
+          <GlobalHeader
+            variant="store"
+            zoneContext="shell"
+            assets={{
+              logo: ASSETS.brandLogo,
+              miniLogo: ASSETS.brandMiniLogo,
+            }}
+            useStickyShell
+            navHeaderClassName="shadow-sm backdrop-blur-md bg-bg-2/95"
+            belowNav={<ShellSaleBanner data={saleBanner} />}
+          />
+          <main className="flex-1 overflow-x-clip">{children}</main>
+          <GlobalFooter
+            zoneContext="shell"
+            assets={{ logo: ASSETS.brandLogo }}
+          />
           {/* Session + sign-in modal (shared with every zone via @timmbr/auth) */}
           <AuthModalHost fallbackBanner={FALLBACK_AUTH_BANNER} />
         </TimmbrConfigProvider>

@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Manrope, Outfit } from "next/font/google";
+import { GlobalFooter, GlobalHeader } from "@timmbr/cms";
 import { TimmbrConfigProvider, Container, ZoneProgress } from "@timmbr/ui";
 import "./globals.css";
 import { strings } from "./strings";
 import { AuthModalHost } from "@timmbr/auth";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { getCategoryTree } from "@/lib/api/categories";
-import { toNavTree } from "@/lib/category-nav";
 
 const dmSerif = DM_Serif_Display({
   weight: ["400"],
@@ -40,8 +37,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Header menu: cached, and [] if core is unreachable.
-  const categories = toNavTree(await getCategoryTree());
+  const chromeAssets = {
+    logo: "/catalog-static/timmbr-logo.png",
+    miniLogo: "/catalog-static/timmbr-leaf.png",
+  };
 
   return (
     <html
@@ -53,12 +52,19 @@ export default async function RootLayout({
       <body className="flex min-h-screen flex-col">
         <TimmbrConfigProvider config={{ theme: { mode: "light" } }}>
           <ZoneProgress />
-          <Header categories={categories} />
+          <GlobalHeader
+            variant="store"
+            zoneContext="catalog"
+            assets={chromeAssets}
+          />
           {/* Same width as the header, so content and header edges line up. */}
           <main className="flex-1">
             <Container maxWidth="2xl">{children}</Container>
           </main>
-          <Footer categories={categories} />
+          <GlobalFooter
+            zoneContext="catalog"
+            assets={{ logo: chromeAssets.logo }}
+          />
           {/* Session + sign-in modal, shared with every zone via @timmbr/auth */}
           <AuthModalHost />
         </TimmbrConfigProvider>

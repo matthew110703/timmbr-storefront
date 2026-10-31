@@ -102,6 +102,8 @@ The custom runner ([`scripts/dev-runner.js`](file:///c:/Users/Nexus/Desktop/Codi
 | `pnpm dev <zone1> <zone2>` | Boots `shell` + multiple specified zones concurrently              |
 | `pnpm dev:all`             | Boots `shell` + **all discovered zones** under `zones/*`           |
 
+Before starting dev servers, the runner deletes `zones/<zone>/.next` for each zone being booted (cold Turbopack/Next cache). Pass `--no-clean` to skip, e.g. `pnpm dev --no-clean` or `pnpm dev catalog --no-clean`.
+
 ---
 
 ## 🎨 Local Design System Linking (`../timmbr-ds`)

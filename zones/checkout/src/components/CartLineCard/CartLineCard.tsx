@@ -66,7 +66,12 @@ export function CartLineCard({
 
       <Stack gap={2} className="min-w-0 flex-1">
         <Stack gap={1}>
-          <Text variant="body-2" weight="semibold" className="line-clamp-2">
+          <Text
+            variant="body-2"
+            font="sans"
+            weight="semibold"
+            className="line-clamp-2 text-[24px] leading-tight"
+          >
             {line.name}
           </Text>
           {options && (

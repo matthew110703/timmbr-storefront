@@ -40,7 +40,7 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({
           level={2}
           font="display"
           foreground="secondary"
-          className="text-2xl sm:text-3xl lg:text-[32px] text-center tracking-tight leading-[1.3]"
+          className="font-display! text-2xl sm:text-3xl lg:text-[32px] text-center tracking-tight leading-[1.3]"
         >
           {title}
         </Heading>
@@ -48,10 +48,12 @@ export const ExploreCategories: React.FC<ExploreCategoriesProps> = ({
         {/* Horizontal Scroll Track */}
         <ScrollRail gap="md">
           {displayCategories.map((category: CategoryItem) => (
-            <CategoryCard
+            <div
               key={category.id || category.slug}
-              category={category}
-            />
+              className="shrink-0 snap-start w-[260px] sm:w-[280px] h-[368px] sm:h-[395px]"
+            >
+              <CategoryCard category={category} />
+            </div>
           ))}
         </ScrollRail>
       </Stack>

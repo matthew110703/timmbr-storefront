@@ -53,14 +53,6 @@ export const strings = {
     title: "Furniture with roots",
     description:
       "Grown well, finished slowly, kept for life. Solid-wood pieces made by hand in our Portland workshop.",
-    primaryCta: {
-      label: "Shop the collection",
-      path: "/products",
-    },
-    secondaryCta: {
-      label: "Explore living",
-      path: "/products",
-    },
     bannerAlt: "Handcrafted solid wood furniture living space",
   },
   perksAndOffers: {

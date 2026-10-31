@@ -1,13 +1,18 @@
 import * as React from "react";
-import { Stack } from "@timmbr/ui";
-import { resolveLandingSections } from "./page.helper";
+import { Container, Stack } from "@timmbr/ui";
+import { resolveLandingPage } from "./page.helper";
 
 export default async function ShellPage() {
-  const renderedSections = await resolveLandingSections();
+  const { hero, body } = await resolveLandingPage();
 
   return (
-    <Stack gap={8} className="w-full pb-16">
-      {renderedSections}
-    </Stack>
+    <>
+      {hero}
+      <Container maxWidth="2xl" padded>
+        <Stack gap={8} className="w-full pb-16">
+          {body}
+        </Stack>
+      </Container>
+    </>
   );
 }

@@ -1,28 +1,37 @@
 import * as React from "react";
+import { cn } from "@timmbr/utils";
 
 export interface ScallopEdgeSvgProps {
   className?: string;
 }
 
+/** Nine circular punches on the ticket right edge (Figma ticket-body 246:666). */
+const PUNCH_COUNT = 9;
+/** Vertical spacing between punch centers (~10.3px in Figma at 76px ticket height). */
+const PUNCH_STEP_PX = 10.25;
+const PUNCH_OFFSET_Y_PX = -3.5;
+
 /**
- * Scalloped Right Edge SVG pattern for coupon tickets and tear vouchers.
+ * Right-edge ticket perforation: stacked circular cutouts revealing page background.
  */
 export const ScallopEdgeSvg: React.FC<ScallopEdgeSvgProps> = ({
   className,
 }) => (
-  <svg
-    viewBox="0 0 8 76"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
+  <div
+    className={cn(
+      "pointer-events-none absolute right-0 top-0.5 h-full w-2",
+      className,
+    )}
     aria-hidden="true"
-    preserveAspectRatio="none"
   >
-    <path
-      d="M0 0H8C6.5 3 6.5 6 8 9.5C6.5 12.5 6.5 15.5 8 19C6.5 22 6.5 25 8 28.5C6.5 31.5 6.5 34.5 8 38C6.5 41 6.5 44 8 47.5C6.5 50.5 6.5 53.5 8 57C6.5 60 6.5 63 8 66.5C6.5 69.5 6.5 72.5 8 76H0V0Z"
-      fill="currentColor"
-    />
-  </svg>
+    {Array.from({ length: PUNCH_COUNT }, (_, index) => (
+      <span
+        key={index}
+        className="absolute right-0 size-2 rounded-full bg-bg-1"
+        style={{ top: `${PUNCH_OFFSET_Y_PX + index * PUNCH_STEP_PX}px` }}
+      />
+    ))}
+  </div>
 );
 
 export default ScallopEdgeSvg;

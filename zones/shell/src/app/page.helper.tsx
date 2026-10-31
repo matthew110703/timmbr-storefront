@@ -18,6 +18,8 @@ import {
   type ExploreCategorySectionData,
   type TrendingSectionData,
   type ConsultationSectionData,
+  isSaleBannerSection,
+  isHeroSection,
 } from "@/lib/api";
 
 interface ResolvedSectionData {
@@ -105,6 +107,10 @@ export function renderLandingSection(
   const key = `${section.type}-${section.sortOrder ?? index}`;
 
   switch (section.type) {
+    case "sale-banner":
+      // Rendered in Header chrome, not in the landing page body.
+      return null;
+
     case "hero":
       return (
         <Hero
@@ -157,29 +163,50 @@ export function renderLandingSection(
   }
 }
 
+export interface ResolvedLandingPage {
+  hero: React.ReactNode | null;
+  body: React.ReactNode[];
+}
+
 /**
- * Orchestrates fetching CMS landing page metadata, sorting sections, resolving data,
- * and mapping active sections to their respective component trees.
+ * Landing page: hero full-bleed outside Container; remaining sections in body.
  */
-export async function resolveLandingSections(): Promise<React.ReactNode[]> {
+export async function resolveLandingPage(): Promise<ResolvedLandingPage> {
   const pageData = await getPageBySlug("landing-page");
   const rawSections: PageSection[] = pageData?.sections ?? [];
 
-  // 1. Filter active sections (honor show !== false)
   const activeSections = rawSections.filter(
-    (section) => section.show !== false,
+    (section) => section.show !== false && !isSaleBannerSection(section),
   );
 
-  // 2. Sort sections by sortOrder ascending
   const sortedSections = [...activeSections].sort(
     (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0),
   );
 
-  // 3. Resolve dynamic API data dependencies concurrently
   const dynamicData = await fetchSectionDependencies(sortedSections);
 
-  // 4. Map sections using switch-based renderer
-  return sortedSections.map((section, index) =>
-    renderLandingSection(section, dynamicData, index),
-  );
+  let hero: React.ReactNode | null = null;
+  const body: React.ReactNode[] = [];
+
+  sortedSections.forEach((section, index) => {
+    const node = renderLandingSection(section, dynamicData, index);
+    if (!node) return;
+
+    if (isHeroSection(section) && hero === null) {
+      hero = node;
+      return;
+    }
+
+    body.push(node);
+  });
+
+  return { hero, body };
+}
+
+/**
+ * Flat list of all landing sections (hero included). Used by tests.
+ */
+export async function resolveLandingSections(): Promise<React.ReactNode[]> {
+  const { hero, body } = await resolveLandingPage();
+  return hero ? [hero, ...body] : body;
 }

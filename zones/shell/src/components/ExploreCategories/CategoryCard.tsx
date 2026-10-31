@@ -14,6 +14,7 @@ export interface CategoryCardProps {
 
 /**
  * Interactive Client Leaf Component for Category Card with Design System Card & Motion Gestures.
+ * Portrait card per Figma bedroom-category-card (246:693): 280×395.
  */
 export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
   const imageUrl = getCategoryImage(category);
@@ -24,34 +25,32 @@ export const CategoryCard: React.FC<CategoryCardProps> = ({ category }) => {
       asChild
       variant="interactive"
       padding="none"
-      className="group relative shrink-0 w-[240px] sm:w-[270px] lg:w-[280px] aspect-square rounded-xs overflow-hidden bg-bg-2 border border-border-warm/60 shadow-xs snap-start hover:border-brand-950/40 hover:shadow-md focus-within:ring-2 focus-within:ring-brand-950"
+      className="group relative size-full rounded-[3px] overflow-hidden bg-bg-2 border border-border-warm/60 shadow-xs hover:border-brand-950/40 hover:shadow-md focus-within:ring-2 focus-within:ring-brand-950"
     >
       <motion.a
         href={categoryHref}
         whileHover={hoverGestures.lift}
         whileTap={tapGestures.compress}
-        className="block size-full focus:outline-none"
+        className="relative block focus:outline-none"
         aria-label={`Explore ${category.name} collection`}
       >
-        {/* Category Photography (Square 1:1 Aspect Ratio) */}
         <Image
           src={imageUrl}
           alt={category.name}
           fill
-          sizes="(max-width: 640px) 240px, (max-width: 1024px) 270px, 280px"
+          sizes="(max-width: 640px) 260px, 280px"
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
-        {/* Frosted Glass Footer Bar */}
         <div
           data-slot="category-card-footer"
-          className="absolute bottom-0 inset-x-0 backdrop-blur-[5px] bg-white/55 px-4 py-2.5 sm:py-3 flex items-center justify-center border-t border-white/20 transition-colors group-hover:bg-white/70"
+          className="absolute bottom-0 inset-x-0 backdrop-blur-[5px] bg-white/55 px-5 py-1.5 flex items-center justify-center transition-colors group-hover:bg-white/70"
         >
           <Text
             as="span"
             variant="body-2-semibold"
             weight="bold"
-            className="text-sm sm:text-base tracking-[1.5px] uppercase text-grey-900 text-center truncate"
+            className="text-[16px] leading-[1.3] tracking-normal uppercase text-[#232323] text-center truncate w-full"
           >
             {category.name}
           </Text>

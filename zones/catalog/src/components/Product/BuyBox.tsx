@@ -14,10 +14,12 @@ import {
   DataListLabel,
   DataListValue,
   LinkButton,
+  Heading,
   OptionPicker,
   Price,
   QuantityStepper,
   StockMeter,
+  Text,
 } from "@timmbr/ui";
 import { Check, Heart, ShoppingBag, Truck } from "@timmbr/icons";
 import { cn } from "@timmbr/utils";
@@ -95,10 +97,16 @@ export function BuyBox({
             {copy.clearance}
           </Badge>
         )}
-        <h1 className="text-h4 font-bold text-grey-950 lg:text-[1.75rem] lg:leading-tight">
+        <Heading
+          level={4}
+          as="h1"
+          font="sans"
+          weight="bold"
+          className="text-grey-950 lg:text-[1.75rem] lg:leading-tight"
+        >
           {product.title}
-        </h1>
-        <p className="text-body-3 text-grey-500">
+        </Heading>
+        <Text variant="body-3" foreground="subtle">
           {product.brand && (
             <>
               {copy.by}{" "}
@@ -112,7 +120,7 @@ export function BuyBox({
             </>
           )}
           {copy.productId(variant.sku)}
-        </p>
+        </Text>
       </div>
 
       <div className="flex flex-col gap-1 border-b border-grey-200 pb-5">

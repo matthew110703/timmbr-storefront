@@ -53,6 +53,7 @@ export function AddressSummary({
         <EmptyState
           icon={<MapPin />}
           title={t.missingTitle}
+          titleFont="sans"
           description={t.missingDescription}
           action={
             <Button asChild>

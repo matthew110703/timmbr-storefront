@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     "@timmbr/hooks",
     "@timmbr/utils",
     "@timmbr/auth",
+    "@timmbr/cms",
     "@timmbr/payments",
   ],
   images: {

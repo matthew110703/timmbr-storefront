@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Manrope, Outfit } from "next/font/google";
+import { GlobalHeader } from "@timmbr/cms";
 import { TimmbrConfigProvider, Container, ZoneProgress } from "@timmbr/ui";
 import { AuthModalHost } from "@timmbr/auth";
-import { Header } from "@/components/Header";
 import "./globals.css";
 import { strings } from "./strings";
 
@@ -47,7 +47,14 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col">
         <TimmbrConfigProvider config={{ theme: { mode: "light" } }}>
           <ZoneProgress />
-          <Header />
+          <GlobalHeader
+            variant="checkout"
+            zoneContext="checkout"
+            assets={{
+              logo: "/checkout/timmbr-logo.png",
+              miniLogo: "/checkout/timmbr-leaf.png",
+            }}
+          />
           <main className="flex-1">
             <Container maxWidth="2xl" padded className="pb-36 lg:pb-16">
               {children}

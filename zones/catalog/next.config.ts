@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     "@timmbr/hooks",
     "@timmbr/utils",
     "@timmbr/auth",
+    "@timmbr/cms",
   ],
   images: {
     // Keep image optimisation in this zone (the shell owns the root /_next/image).

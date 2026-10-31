@@ -4,9 +4,10 @@ import ShellPage from "./page";
 import { strings } from "./strings";
 
 vi.mock("./page.helper", () => ({
-  resolveLandingSections: vi
-    .fn()
-    .mockResolvedValue([<h1 key="title">timmbr</h1>]),
+  resolveLandingPage: vi.fn().mockResolvedValue({
+    hero: <h1 key="title">timmbr</h1>,
+    body: [],
+  }),
 }));
 
 describe("Shell Root Page", () => {

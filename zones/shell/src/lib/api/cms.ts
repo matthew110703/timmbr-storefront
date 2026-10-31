@@ -1,5 +1,6 @@
 import { api } from "./client";
-import type { PageResponse } from "./types";
+import type { PageResponse, SaleBannerSectionData } from "./types";
+import { isSaleBannerSection } from "./types";
 import { safeApiCall, type RequestOptions } from "@timmbr/utils";
 
 /**
@@ -25,4 +26,22 @@ export async function getPageBySlug(
     null,
     `[CMS:getPageBySlug("${slug}")]`,
   );
+}
+
+/**
+ * Extracts the optional sale-banner section from the landing-page CMS.
+ * Returns null when missing, hidden, or empty (no items and no CTA).
+ */
+export async function getLandingSaleBanner(
+  options?: RequestOptions,
+): Promise<SaleBannerSectionData | null> {
+  const page = await getPageBySlug("landing-page", options);
+  const section = page?.sections?.find(isSaleBannerSection);
+  if (!section || section.show === false) return null;
+
+  const hasItems = Array.isArray(section.items) && section.items.length > 0;
+  const hasCta = Boolean(section.cta?.label && section.cta?.path);
+  if (!hasItems && !hasCta) return null;
+
+  return section;
 }

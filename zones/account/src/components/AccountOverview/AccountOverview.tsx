@@ -126,7 +126,7 @@ export function AccountOverview({
                   <Inline align="start" gap={4} wrap={false}>
                     <IconTile>{section.icon}</IconTile>
                     <Stack gap={1} className="min-w-0 flex-1">
-                      <Heading level={6} as="h3">
+                      <Heading level={6} as="h3" font="sans" weight="semibold">
                         {t.nav[section.id]}
                       </Heading>
                       <Text variant="body-2" foreground="muted">

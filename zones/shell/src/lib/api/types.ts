@@ -167,6 +167,36 @@ export interface ConsultationSectionData extends BaseSectionData {
   };
 }
 
+export interface SaleBannerItem {
+  title: string;
+  subtitle: string;
+  href?: string;
+}
+
+export interface SaleBannerAppearance {
+  /** CSS color for item titles. Default: #fbf8f3 */
+  titleColor?: string;
+  /** CSS color for item subtitles. Default: rgba(247,241,230,0.8) */
+  subtitleColor?: string;
+  /** CTA label color. Default: #fbf8f3 */
+  ctaColor?: string;
+  /** CTA border color. Default: rgba(247,241,230,0.3) */
+  ctaBorderColor?: string;
+  /** Vertical divider color. Default: rgba(247,241,230,0.35) */
+  dividerColor?: string;
+  /** Optional extra classes on the root strip */
+  className?: string;
+}
+
+export interface SaleBannerSectionData extends BaseSectionData {
+  type: "sale-banner";
+  show?: boolean;
+  backgroundUrl?: string;
+  appearance?: SaleBannerAppearance;
+  items?: SaleBannerItem[];
+  cta?: PageSectionCTA;
+}
+
 export interface LegalSubsection {
   id: string;
   heading: string;
@@ -202,6 +232,7 @@ export type PageSection =
   | ExploreCategorySectionData
   | TrendingSectionData
   | ConsultationSectionData
+  | SaleBannerSectionData
   | AuthBannerSectionData
   | LegalContentSectionData
   | BaseSectionData;
@@ -260,6 +291,15 @@ export function isConsultationSection(
   section: PageSection,
 ): section is ConsultationSectionData {
   return section.type === "consultation";
+}
+
+/**
+ * Type guard for Sale Banner Section Data (header chrome, not page body)
+ */
+export function isSaleBannerSection(
+  section: PageSection,
+): section is SaleBannerSectionData {
+  return section.type === "sale-banner";
 }
 
 /**

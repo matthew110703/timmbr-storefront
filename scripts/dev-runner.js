@@ -10,8 +10,22 @@ const __dirname = path.dirname(__filename);
 
 const userArgs = process.argv.slice(2);
 const isAll = userArgs.includes("--all");
+const skipClean = userArgs.includes("--no-clean");
 
 const zonesDir = path.resolve(__dirname, "../zones");
+
+/** Remove zones/<zone>/.next so each dev boot starts with a fresh Next/Turbopack cache. */
+function clearZoneNextCaches(zones) {
+  for (const zone of zones) {
+    const nextDir = path.join(zonesDir, zone, ".next");
+    if (fs.existsSync(nextDir)) {
+      fs.rmSync(nextDir, { recursive: true, force: true });
+      console.log(`🧹 Cleared .next for ${zone}`);
+    } else {
+      console.log(`   No .next to clear for ${zone}`);
+    }
+  }
+}
 
 // Discover all valid zone packages
 const allZones = fs.existsSync(zonesDir)
@@ -48,6 +62,14 @@ const turboFlags = targetZones.flatMap((zone) => ["--filter", zone]);
 
 console.log(`\n🚀 Booting Multi-Zone Dev Environment...`);
 console.log(`📦 Active Zones: ${targetZones.join(", ")}\n`);
+
+if (!skipClean) {
+  console.log("Clearing Next.js cache for active zones...");
+  clearZoneNextCaches(targetZones);
+  console.log("");
+} else {
+  console.log("Skipping .next cleanup (--no-clean).\n");
+}
 
 const command = ["pnpm", "exec", "turbo", "run", "dev", ...turboFlags].join(
   " ",

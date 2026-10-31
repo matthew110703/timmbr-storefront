@@ -3,6 +3,8 @@
 
 @source "../";
 @source "../../node_modules/@timmbr/ui";
+/* Explore category card portrait (Figma 246:693) — safelist for client leaf */
+@source inline("h-[368px] sm:h-[395px] w-[260px]");
 
 :root {
   color-scheme: light;

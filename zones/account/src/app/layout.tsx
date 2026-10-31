@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Serif_Display, Manrope, Outfit } from "next/font/google";
+import { GlobalFooter, GlobalHeader } from "@timmbr/cms";
 import { TimmbrConfigProvider, Container, ZoneProgress } from "@timmbr/ui";
 import { AuthModalHost } from "@timmbr/auth";
-import { Header } from "@/components/Header";
-import { getCategoryTree } from "@/lib/api/catalog";
-import { toNavTree } from "@/lib/category-nav";
 import "./globals.css";
 import { strings } from "./strings";
 
@@ -39,8 +37,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Header menu: cached, and [] if core is unreachable.
-  const categories = toNavTree(await getCategoryTree());
+  const chromeAssets = {
+    logo: "/account/timmbr-logo.png",
+    miniLogo: "/account/timmbr-leaf.png",
+  };
 
   return (
     <html
@@ -52,13 +52,21 @@ export default async function RootLayout({
       <body className="flex min-h-screen flex-col">
         <TimmbrConfigProvider config={{ theme: { mode: "light" } }}>
           <ZoneProgress />
-          <Header categories={categories} />
+          <GlobalHeader
+            variant="store"
+            zoneContext="account"
+            assets={chromeAssets}
+          />
           {/* Vertical page padding: the DS Container has no paddingY option yet. */}
           <main className="flex-1">
             <Container maxWidth="2xl" className="py-6 lg:py-10">
               {children}
             </Container>
           </main>
+          <GlobalFooter
+            zoneContext="account"
+            assets={{ logo: chromeAssets.logo }}
+          />
           {/* Session + sign-in modal, shared with every zone via @timmbr/auth */}
           <AuthModalHost />
         </TimmbrConfigProvider>

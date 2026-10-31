@@ -11,6 +11,7 @@ import { BuyBox } from "./BuyBox";
 import { MobileBuyBar } from "./MobileBuyBar";
 import { useRecordRecentlyViewed } from "./RecentlyViewed";
 import { useAddToCart } from "./useAddToCart";
+import { usePdpGalleryFit } from "./usePdpGalleryFit";
 
 export interface ProductViewProps {
   product: ProductDetail;
@@ -39,6 +40,8 @@ export function ProductView({
     Math.min(quantity, variant.available || 1),
   );
   const actionsRef = React.useRef<HTMLDivElement>(null);
+  const galleryRef = React.useRef<HTMLDivElement>(null);
+  const galleryFit = usePdpGalleryFit(galleryRef, { aspectHeightRatio: 3 / 4 });
   const cart = useAddToCart();
   const { clearError } = cart;
   // Once this variant is in the cart, the button leads to the cart ("Add more" brings it back).
@@ -79,11 +82,14 @@ export function ProductView({
     <>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-12">
         <ProductGallery
+          ref={galleryRef}
           key={galleryKey}
           images={images}
           aspectRatio="4 / 3"
-          thumbnails="left"
+          thumbnails="bottom"
           zoomScale={2}
+          thumbnailSize={galleryFit.thumbnailSize}
+          stageMaxHeight={galleryFit.stageMaxHeight}
           sizes="(min-width: 1440px) 620px, (min-width: 1024px) 45vw, 100vw"
           labels={{
             ...strings.gallery,
@@ -105,7 +111,7 @@ export function ProductView({
           )}
           // The buy column is the taller one, so the images stay in view while it scrolls; z-20
           // keeps the hover zoom pane (drawn over the buy column) above it.
-          className="-mx-4 sm:mx-0 lg:sticky lg:top-[5.5rem] lg:z-20 lg:self-start [&_[data-slot=product-gallery-thumbs]]:px-4 sm:[&_[data-slot=product-gallery-thumbs]]:px-0"
+          className="-mx-4 sm:mx-0 lg:sticky lg:top-[5.5rem] lg:z-20 lg:self-start [&_[data-slot=product-gallery-thumbs]]:px-4 sm:[&_[data-slot=product-gallery-thumbs]]:px-0 [&_[data-slot=product-gallery-thumbs]_button]:max-h-[175px] [&_[data-slot=product-gallery-thumbs]_button]:max-w-[175px]"
         />
         <div>
           <BuyBox

@@ -141,7 +141,10 @@ export const MOCK_FALLBACK_PRODUCTS: ProductItem[] = [
 ];
 
 export const MOCK_DEFAULT_HERO_BANNER =
-  "https://pub-dc2a8fc90be54a65b2d2000bed9fc8d2.r2.dev/cms/hero.png";
+  "https://pub-dc2a8fc90be54a65b2d2000bed9fc8d2.r2.dev/hero_v2.png";
+
+export const MOCK_DEFAULT_SALE_BANNER_LAYER =
+  "https://pub-dc2a8fc90be54a65b2d2000bed9fc8d2.r2.dev/banner-layer.jpg";
 
 export const MOCK_DEFAULT_CONSULTATION_BANNER =
   "https://pub-dc2a8fc90be54a65b2d2000bed9fc8d2.r2.dev/cms/consult.png";

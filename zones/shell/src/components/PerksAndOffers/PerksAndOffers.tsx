@@ -12,10 +12,11 @@ export interface PerksAndOffersProps {
   className?: string;
 }
 
+const NOTCH_SIZE_PX = 18;
+
 /**
  * Shell Landing Page Perks and Offers Section (Server Component).
- * Implements the coupon ticket and perks row from Figma (node-id=82-338)
- * strictly composing @timmbr/ui primitives and modular assets.
+ * Coupon ticket edges per Figma ticket-body (246:653).
  */
 export const PerksAndOffers: React.FC<PerksAndOffersProps> = ({
   data,
@@ -40,91 +41,90 @@ export const PerksAndOffers: React.FC<PerksAndOffersProps> = ({
     <section
       aria-label={title}
       data-slot="shell-perks-and-offers"
-      className={`w-full ${className ?? ""}`}
+      className={`w-full  ${className ?? ""}`}
     >
-      <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10 xl:gap-14">
-        {/* Left: Terracotta Coupon Ticket */}
+      <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 xl:gap-20">
         <div
           data-slot="offer-ticket-card"
-          className="relative bg-primary h-[76px] rounded-xs shadow-xs flex items-center justify-between w-full lg:max-w-[640px] xl:max-w-[700px] 2xl:max-w-[725px] shrink-0 overflow-hidden"
+          className="relative bg-primary h-[76px] rounded-[3px] shadow-xs flex items-stretch w-full max-w-[725px] lg:w-auto shrink-0 overflow-visible"
         >
-          {/* Left Section: Value Display */}
-          <div className="relative h-full flex-1 flex items-center justify-center gap-2 sm:gap-2.5 px-3 sm:px-6 border-r border-dashed border-white/40">
-            {/* FLAT Prefix */}
+          <div className="relative flex flex-1 min-w-0 h-full items-center justify-center gap-2 sm:gap-2.5 px-3 sm:px-6">
             <Text
               as="span"
               foreground="white"
-              className="font-sans font-extrabold text-lg sm:text-2xl lg:text-[28px] tracking-tight leading-none"
+              className="font-sans font-extrabold text-lg sm:text-2xl lg:text-[32px] tracking-tight leading-none whitespace-nowrap"
             >
               {prefix}
             </Text>
 
-            {/* Currency Symbol & Amount */}
             <div className="flex items-start gap-0.5 sm:gap-1 leading-none">
               <Text
                 as="span"
                 weight="bold"
                 foreground="white"
-                className="text-xs sm:text-sm lg:text-base pt-1"
+                className="text-xs sm:text-sm lg:text-[20px] pt-1"
               >
                 {symbol}
               </Text>
               <Text
                 as="span"
                 foreground="white"
-                className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-[40px] leading-none tracking-tight"
+                className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-[47px] leading-none tracking-tight whitespace-nowrap"
               >
                 {formattedValue}
               </Text>
             </div>
 
-            {/* OFF Suffix */}
             <Text
               as="span"
               font="display"
               italic
               foreground="white"
-              className="text-lg sm:text-2xl lg:text-[28px] leading-none"
+              className="text-lg sm:text-2xl lg:text-[32px] leading-none whitespace-nowrap"
             >
               {suffix}
             </Text>
+          </div>
 
-            {/* Top Punch-hole Notch */}
-            <div
-              aria-hidden="true"
-              className="absolute -top-[9px] -right-[9px] w-[18px] h-[18px] rounded-full bg-bg-1 z-10"
+          {/* Strap divider + top/bottom notches */}
+          <div
+            aria-hidden="true"
+            className="relative w-0 shrink-0 self-stretch border-r border-dashed border-white/40"
+          >
+            <span
+              className="absolute left-1/2 -translate-x-1/2 rounded-full bg-bg-1 z-10"
+              style={{
+                width: NOTCH_SIZE_PX,
+                height: NOTCH_SIZE_PX,
+                top: -NOTCH_SIZE_PX / 2,
+              }}
             />
-            {/* Bottom Punch-hole Notch */}
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-[9px] -right-[9px] w-[18px] h-[18px] rounded-full bg-bg-1 z-10"
+            <span
+              className="absolute left-1/2 -translate-x-1/2 rounded-full bg-bg-1 z-10"
+              style={{
+                width: NOTCH_SIZE_PX,
+                height: NOTCH_SIZE_PX,
+                bottom: -NOTCH_SIZE_PX / 2,
+              }}
             />
           </div>
 
-          {/* Right Section: Offer Description */}
-          <div className="h-full w-[170px] sm:w-[220px] lg:w-[240px] xl:w-[258px] shrink-0 flex items-center justify-center px-3 sm:px-4 text-center">
+          <div className="relative h-full w-[170px] sm:w-[220px] lg:w-[259px] shrink-0 flex items-center justify-center px-3 sm:pr-5 text-center">
             <Text
               as="span"
               weight="bold"
-              className="text-xs sm:text-sm lg:text-[16px] text-bg-2 leading-tight"
+              className="text-xs sm:text-sm lg:text-[18px] text-[#f7f1e6] leading-tight"
             >
               {discountLabel}
             </Text>
           </div>
 
-          {/* Right Scalloped Cutout Edge */}
-          <div
-            aria-hidden="true"
-            className="absolute right-0 top-0 bottom-0 w-2 text-bg-1"
-          >
-            <ScallopEdgeSvg className="w-full h-full" />
-          </div>
+          <ScallopEdgeSvg />
         </div>
 
-        {/* Right: Perks Group */}
         <div
           data-slot="perks-row"
-          className="flex items-center justify-center gap-5 sm:gap-8 lg:gap-9 xl:gap-10 w-full lg:w-auto"
+          className="flex items-center justify-center gap-5 sm:gap-8 lg:gap-9 xl:gap-10 w-full lg:w-auto shrink-0"
         >
           {perks.map((perk: PerkItem, index: number) => (
             <Stack
@@ -133,7 +133,6 @@ export const PerksAndOffers: React.FC<PerksAndOffersProps> = ({
               gap={1}
               className="shrink-0 text-center"
             >
-              {/* Perk Icon */}
               <div className="w-9 h-9 sm:w-10 sm:h-10 relative flex items-center justify-center shrink-0">
                 {perk.iconUrl ? (
                   <Image
@@ -148,7 +147,6 @@ export const PerksAndOffers: React.FC<PerksAndOffersProps> = ({
                 )}
               </div>
 
-              {/* Perk Label */}
               <Text
                 as="span"
                 italic
