@@ -12,6 +12,13 @@ interface OrderLineItemProps {
   size?: "sm" | "md";
 }
 
+/** Native <a> resolves from the site root. next/link without crossZone would prefix /account. */
+function productHref(slug: string | null | undefined): string | undefined {
+  const trimmed = slug?.trim();
+  if (!trimmed) return undefined;
+  return `/products/${encodeURIComponent(trimmed)}`;
+}
+
 /** One product of an order: thumbnail, name, SKU, quantity × unit price, total. */
 export function OrderLineItem({
   item,
@@ -23,6 +30,7 @@ export function OrderLineItem({
   return (
     <MediaCard
       as="li"
+      href={productHref(item.productSlug)}
       orientation="horizontal"
       size={size}
       titleAs="p"
