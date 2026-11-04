@@ -138,6 +138,8 @@ export const strings = {
       shippingAddress: "Shipping address",
       paymentStatus: "Payment",
       noPayment: "Not started",
+      downloadInvoice: "Download invoice",
+      invoiceError: "Couldn't download the invoice. Try again.",
     },
     status: {
       PENDING: "Awaiting payment",
