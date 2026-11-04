@@ -60,7 +60,6 @@ export const userApi = {
 };
 
 export const invoiceApi = {
-  /** GET /api/core/orders/:orderId/invoice/download. Presign happens here, on click. */
   download: (orderId: string) =>
     core.get<InvoiceDownload>(`/orders/${orderId}/invoice/download`, NO_STORE),
 };

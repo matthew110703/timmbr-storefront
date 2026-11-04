@@ -74,7 +74,6 @@ export type InvoiceStatus = "ISSUED" | "VOID";
 
 export type InvoicePdfStatus = "PENDING" | "PROCESSING" | "READY" | "FAILED";
 
-/** Present on list and GET /orders/:id. Null when the order has no invoice row. */
 export interface OrderInvoiceSummary {
   id: string;
   invoiceNumber: string;
@@ -83,7 +82,6 @@ export interface OrderInvoiceSummary {
   issuedAt: string;
 }
 
-/** Return value of the download route. Never put this on Order. */
 export interface InvoiceDownload {
   downloadUrl: string;
   fileName: string;
