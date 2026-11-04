@@ -1,7 +1,8 @@
 import type { OrderInvoiceSummary } from "@/lib/api/types";
 
-const issuedReadyBrand = Symbol("issuedReady");
+declare const issuedReadyBrand: unique symbol;
 
+/** Plain fields only at runtime so the value can cross the RSC → client boundary. */
 export type IssuedReadyInvoice = {
   readonly orderId: string;
   readonly invoiceNumber: string;
@@ -18,6 +19,5 @@ export function issuedReadyInvoice(order: {
   return {
     orderId: order.id,
     invoiceNumber: invoice.invoiceNumber,
-    [issuedReadyBrand]: true,
-  };
+  } as IssuedReadyInvoice;
 }
