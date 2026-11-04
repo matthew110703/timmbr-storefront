@@ -17,13 +17,12 @@ import {
 } from "@timmbr/ui";
 import { formatCurrency, formatDate } from "@timmbr/utils";
 import { OrderLineItem } from "@/components/OrderLineItem";
-import {
-  OrderStatusBadge,
-  PaymentStatusBadge,
-} from "@/components/OrderStatusBadge";
+import { DownloadInvoiceButton } from "@/components/DownloadInvoiceButton";
+import { PaymentStatusBadge } from "@/components/OrderStatusBadge";
 import { OrderTracker } from "@/components/OrderTracker";
 import { getOrder } from "@/lib/api/account";
 import { orderNumber } from "@/lib/orders";
+import { issuedReadyInvoice } from "@/lib/orders/issued-ready-invoice";
 import { strings } from "@/app/strings";
 
 const t = strings.orders;
@@ -42,6 +41,7 @@ export async function generateMetadata({
 export default async function OrderPage({ params }: OrderPageProps) {
   const { orderId } = await params;
   const order = await getOrder(orderId);
+  const invoice = issuedReadyInvoice(order);
   const money = (amount: number) => formatCurrency(amount, order.currency);
   const address = order.shippingAddress;
   const payment = order.payments?.[0];
@@ -57,7 +57,9 @@ export default async function OrderPage({ params }: OrderPageProps) {
         description={t.placedOn(
           formatDate(order.placedAt ?? order.createdAt, "dateTime"),
         )}
-        actions={<OrderStatusBadge status={order.status} />}
+        actions={
+          invoice ? <DownloadInvoiceButton invoice={invoice} /> : undefined
+        }
       />
 
       <Card padding="lg">
