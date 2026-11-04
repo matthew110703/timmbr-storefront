@@ -29,9 +29,12 @@ describe("order helpers", () => {
 
   it.each([
     ["PENDING", "warning"],
+    ["CONFIRMED", "success"],
+    ["PROCESSING", "secondary"],
     ["SHIPPED", "info"],
     ["DELIVERED", "success"],
     ["CANCELLED", "subtle"],
+    ["RETURNED", "warning"],
   ] as const)("maps order status %s to the %s tone", (status, tone) => {
     expect(orderStatusDisplay(status).tone).toBe(tone);
     expect(orderStatusDisplay(status).label).toBeTruthy();

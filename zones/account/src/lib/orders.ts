@@ -30,14 +30,15 @@ export function orderNumber(orderId: string): string {
 
 type Tone = NonNullable<BadgeProps["variant"]>;
 
+/** One Badge variant per order status (semantic, not grouped by list filter tab). */
 const STATUS_TONE: Record<OrderStatus, Tone> = {
   PENDING: "warning",
-  CONFIRMED: "info",
-  PROCESSING: "info",
+  CONFIRMED: "success",
+  PROCESSING: "secondary",
   SHIPPED: "info",
   DELIVERED: "success",
   CANCELLED: "subtle",
-  RETURNED: "subtle",
+  RETURNED: "warning",
 };
 
 const PAYMENT_TONE: Record<PaymentStatus, Tone> = {
