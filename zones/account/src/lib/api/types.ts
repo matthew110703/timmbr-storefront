@@ -45,6 +45,7 @@ export interface OrderItem {
   unitPrice: number;
   totalPrice: number;
   thumbnail: string | null;
+  productSlug: string | null;
 }
 
 export interface Payment {
@@ -69,6 +70,26 @@ export interface OrderAddress {
   country?: string;
 }
 
+export type InvoiceStatus = "ISSUED" | "VOID";
+
+export type InvoicePdfStatus = "PENDING" | "PROCESSING" | "READY" | "FAILED";
+
+/** Present on list and GET /orders/:id. Null when the order has no invoice row. */
+export interface OrderInvoiceSummary {
+  id: string;
+  invoiceNumber: string;
+  status: InvoiceStatus;
+  pdfStatus: InvoicePdfStatus;
+  issuedAt: string;
+}
+
+/** Return value of the download route. Never put this on Order. */
+export interface InvoiceDownload {
+  downloadUrl: string;
+  fileName: string;
+  expiresIn: number;
+}
+
 export interface Order {
   id: string;
   status: OrderStatus;
@@ -82,6 +103,7 @@ export interface Order {
   placedAt: string | null;
   expiresAt: string | null;
   createdAt: string;
+  invoice: OrderInvoiceSummary | null;
   items: OrderItem[];
   payments?: Payment[];
 }

@@ -14,6 +14,7 @@ const item = (n: number) => ({
   unitPrice: 1000,
   totalPrice: 1000,
   thumbnail: null,
+  productSlug: null,
 });
 
 const order: Order = {
@@ -29,6 +30,7 @@ const order: Order = {
   placedAt: "2026-10-07T10:15:00.000Z",
   expiresAt: null,
   createdAt: "2026-10-07T10:00:00.000Z",
+  invoice: null,
   items: [item(1), item(2), item(3)],
 };
 
