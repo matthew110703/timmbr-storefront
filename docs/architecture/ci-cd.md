@@ -50,6 +50,15 @@ vercel alias set <deployment-url> <STAGING_DOMAIN_<ZONE>>     # staging only
 
 `vercel pull` fetches that environment's variables, so the build sees real values. Every variable a zone reads must also be listed in `turbo.json` → `tasks.build.env`, or Turborepo's strict env mode hides it from the build.
 
+**Sensitive variables are never returned by `vercel pull`.** The build runs in GitHub Actions, not on Vercel, so a variable marked _Sensitive_ is simply empty there. A redeploy from the Vercel dashboard still sees it, which hides the problem. So:
+
+- Build-time config (zone URLs, API URLs, ports) must be plain, non-sensitive variables.
+- Real secrets (e.g. `CORE_INTERNAL_KEY`) stay Sensitive. Their values go in GitHub **environment** secrets and are injected by the `Inject sensitive env vars` step (`SENSITIVE_VARS`).
+
+The shell's `next.config.ts` fails a Vercel build when a `*_ZONE_URL` is missing, rather than shipping rewrites to `localhost` (which shows up as Vercel `404: NOT_FOUND` on every cross-zone path).
+
+On staging, a **smoke check** requests each deployed zone's paths through `https://$STAGING_DOMAIN_SHELL` and fails the job on 4xx/5xx. 3xx is fine: `/account` and `/checkout` redirect to sign-in. It is skipped when `STAGING_DOMAIN_SHELL` isn't set.
+
 ## 4. One-time setup
 
 **GitHub → Settings → Secrets and variables → Actions**
@@ -72,11 +81,20 @@ vercel alias set <deployment-url> <STAGING_DOMAIN_<ZONE>>     # staging only
 
 **Vercel (each zone project)**: Root Directory = `zones/<zone>`. Staging env vars go under **Preview**, scoped to the `staging` branch.
 
+**Vercel (shell project), zone URLs.** These are non-sensitive, and never hashed deployment URLs. Rewrites are baked in at build time, so redeploy the shell after changing them.
+
+| Variable            | Preview (`staging`)                   | Production                    |
+| ------------------- | ------------------------------------- | ----------------------------- |
+| `CATALOG_ZONE_URL`  | `https://catalog-staging.timmbr.com`  | `https://catalog.timmbr.com`  |
+| `CHECKOUT_ZONE_URL` | `https://checkout-staging.timmbr.com` | `https://checkout.timmbr.com` |
+| `ACCOUNT_ZONE_URL`  | `https://account-staging.timmbr.com`  | `https://account.timmbr.com`  |
+
 ## 5. Adding a new zone
 
 1. Create `zones/<new-zone>/` with a `package.json` and a `vercel.json` that disables Git deploys (copy one from an existing zone).
 2. Create the Vercel project with Root Directory `zones/<new-zone>`.
 3. Add `VERCEL_PROJECT_ID_<NEW_ZONE>` (and `STAGING_DOMAIN_<NEW_ZONE>`) repo variables.
 4. Add any new env vars to `turbo.json` → `tasks.build.env`.
+5. On the shell project, add `<NEW_ZONE>_ZONE_URL` for Preview and Production (non-sensitive). Add its rewrites, and its entry in the zone-URL guard, in `zones/shell/next.config.ts`.
 
 No workflow changes are needed.

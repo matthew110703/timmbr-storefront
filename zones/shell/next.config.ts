@@ -31,6 +31,28 @@ const nextConfig: NextConfig = {
   },
 
   async rewrites() {
+    // Rewrites are baked in at build time. On a Vercel build, a missing zone URL
+    // would silently fall back to localhost and 404 every cross-zone path, so
+    // fail instead. Sensitive Vercel vars are empty in `vercel pull`, so these
+    // must be plain (non-sensitive) vars.
+    if (process.env.VERCEL) {
+      const missing = [
+        "CATALOG_ZONE_URL",
+        "CHECKOUT_ZONE_URL",
+        "ACCOUNT_ZONE_URL",
+      ].filter((key) => {
+        const value = process.env[key];
+        return !value || /\/\/(localhost|127\.0\.0\.1)\b/.test(value);
+      });
+      if (missing.length) {
+        throw new Error(
+          `Missing zone URL(s) for the Vercel build: ${missing.join(", ")}. ` +
+            "Set them as non-sensitive env vars on the shell project " +
+            "(Sensitive vars are not available to `vercel pull`).",
+        );
+      }
+    }
+
     const CATALOG_ZONE_URL =
       process.env.CATALOG_ZONE_URL || "http://localhost:3001";
     const CHECKOUT_ZONE_URL =

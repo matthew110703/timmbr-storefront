@@ -74,9 +74,11 @@ jobs:
           fi
 
       # Vercel never returns the value of "Sensitive" env vars, so `vercel pull`
-      # leaves them empty. Their values live in GitHub *environment* secrets
-      # (staging / production) and are written into the pulled env file here.
-      # Add new sensitive vars both to `env:` below and to SENSITIVE_VARS.
+      # leaves them empty and this CI build never sees them. Build-time config
+      # (zone URLs, API URLs, ports) must therefore be plain, non-sensitive vars.
+      # Only real secrets are Sensitive: their values live in GitHub
+      # *environment* secrets (staging / production) and are written into the
+      # pulled env file here. Add them both to `env:` below and to SENSITIVE_VARS.
       - name: Inject sensitive env vars
         env:
           SENSITIVE_VARS: CORE_INTERNAL_KEY
@@ -119,6 +121,41 @@ jobs:
             exit 0
           fi
           vercel alias set "${{ steps.deploy.outputs.url }}" "$STAGING_DOMAIN" --token="$VERCEL_TOKEN"
+
+      # Requests the zone's route through the shell's staging domain, so a
+      # broken rewrite (e.g. a zone URL missing from the shell's build) fails
+      # the run instead of surfacing as a 404 in the browser. 3xx is fine:
+      # /account and /checkout redirect to sign-in.
+      - name: Smoke check
+        if: inputs.environment == 'staging'
+        env:
+          ALL_VARS: ${{ toJSON(vars) }}
+          ZONE: ${{ inputs.zone }}
+        run: |
+          shell_domain=$(jq -r '.STAGING_DOMAIN_SHELL // empty' <<< "$ALL_VARS")
+          if [ -z "$shell_domain" ]; then
+            echo "::notice::No STAGING_DOMAIN_SHELL variable; skipping smoke check."
+            exit 0
+          fi
+          case "$ZONE" in
+            shell) paths="/ /products /checkout /account" ;;
+            catalog) paths="/products /category" ;;
+            *) paths="/$ZONE" ;;
+          esac
+          failed=0
+          for path in $paths; do
+            url="https://$shell_domain$path"
+            for attempt in 1 2 3 4 5; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$url" || echo 000)
+              [ "$code" -ge 200 ] && [ "$code" -lt 400 ] && break
+              sleep 10
+            done
+            echo "$code $url"
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then
+              echo "::error::$url returned $code" && failed=1
+            fi
+          done
+          exit $failed
 
       - name: Summary
         run: |
