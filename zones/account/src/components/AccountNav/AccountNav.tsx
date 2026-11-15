@@ -9,6 +9,7 @@ import {
   LogOut,
   MapPin,
   Package,
+  MessageSquareText,
   ShieldCheck,
   User,
 } from "@timmbr/icons";
@@ -24,6 +25,7 @@ const nav = strings.account.nav;
  */
 export const ACCOUNT_SECTIONS = [
   { id: "orders", href: "/orders", icon: <Package /> },
+  { id: "reviews", href: "/reviews", icon: <MessageSquareText /> },
   { id: "wishlist", href: "/wishlist", icon: <Heart /> },
   { id: "addresses", href: "/addresses", icon: <MapPin /> },
   { id: "security", href: "/security", icon: <ShieldCheck /> },

@@ -55,6 +55,7 @@ export const strings = {
       wishlist: "Wishlist",
       addresses: "Addresses",
       security: "Login & security",
+      reviews: "My reviews",
     },
     logout: "Log out",
     /** Back link on section pages (phones). */
@@ -82,6 +83,10 @@ export const strings = {
         ]
           .filter(Boolean)
           .join(" · "),
+      reviews: (count: number) =>
+        count === 0
+          ? "No reviews yet"
+          : `${count} ${count === 1 ? "review" : "reviews"}`,
     },
   },
 
@@ -347,6 +352,110 @@ export const strings = {
       confirm: "Log out everywhere",
       cancel: "Cancel",
     },
+  },
+
+  reviews: {
+    title: "My reviews",
+    description: "Reviews you have written for delivered purchases.",
+    newTitle: "Write a review",
+    editTitle: "Edit your review",
+    back: "Back",
+    backToReviews: "My reviews",
+    paginationLabel: "Review pages",
+    ratingLabel: "Overall rating",
+    ratingWords: ["Poor", "Fair", "Good", "Very good", "Excellent"],
+    titleLabel: "Headline",
+    titlePlaceholder: "Sum it up in a few words",
+    titleHelper: (max: number) => `Optional · up to ${max} characters`,
+    commentLabel: "Your review",
+    commentHelper:
+      "What did you like or dislike? How is the finish, comfort and build?",
+    mediaLabel: "Photos and video",
+    mediaHelper: (
+      images: number,
+      imageMb: number,
+      videos: number,
+      videoMb: number,
+    ) =>
+      `Optional · up to ${images} photos (JPEG, PNG or WebP, ${imageMb} MB each) and ${videos} videos (MP4 or WebM, ${videoMb} MB each).`,
+    submitNew: "Submit review",
+    submitEdit: "Save changes",
+    cancel: "Cancel",
+    saving: "Saving…",
+    uploading: "Uploading media…",
+    saved: {
+      PUBLISHED: "Thanks! Your review is live.",
+      PENDING: "Thanks! Your review will appear once our team has checked it.",
+      revision:
+        "Saved. Your changes will appear once our team has checked them.",
+      HIDDEN: "Your review was saved.",
+      REJECTED: "Your review was saved.",
+    },
+    writeForOrder: "Write a review",
+    editReview: "Edit review",
+    viewProduct: "View product",
+    ordered: (number: string, date: string) => `Order #${number} · ${date}`,
+    empty: {
+      title: "No reviews yet",
+      body: "Once an order is delivered you can review what you bought from the order page.",
+      action: "View orders",
+    },
+    pendingRevision:
+      "Your latest edit is waiting for moderation. The published version stays live until then; saving again replaces that edit.",
+    statusNote: {
+      PENDING: {
+        title: "Waiting for moderation",
+        body: "Our team checks reviews that contain links or flagged words. It usually takes less than a day.",
+      },
+      REJECTED: {
+        title: "This review wasn't published",
+        body: "You can edit it and submit it again.",
+      },
+      HIDDEN: {
+        title: "This review is hidden",
+        body: "It no longer shows on the product page. Contact support if you think this is a mistake.",
+      },
+      revisionRejected: {
+        title: "Your last edit wasn't published",
+        body: "The earlier version is still live.",
+      },
+      reason: (reason: string) => `Reason: ${reason}`,
+    },
+    status: {
+      PENDING: "In review",
+      PUBLISHED: "Published",
+      REJECTED: "Not published",
+      HIDDEN: "Hidden",
+    },
+    ratingOf: (n: number) => `Rated ${n} out of 5`,
+    delete: {
+      action: "Delete review",
+      title: "Delete this review?",
+      body: "It will be removed from the product page and your account. This can't be undone.",
+      confirm: "Delete",
+      cancel: "Keep review",
+      done: "Review deleted.",
+      failed: "Could not delete your review.",
+    },
+    limits: {
+      tooManyImages: (max: number) => `You can attach at most ${max} photos.`,
+      tooManyVideos: (max: number) => `You can attach at most ${max} videos.`,
+      imageTooLarge: (mb: number) => `Each photo must be ${mb} MB or smaller.`,
+      videoTooLarge: (mb: number) => `Each video must be ${mb} MB or smaller.`,
+      unsupported: "Use JPEG, PNG or WebP photos, or MP4 or WebM videos.",
+    },
+    errors: {
+      ratingRequired: "Choose a star rating.",
+      save: "Could not save your review. Please try again.",
+      notEligible: "You can review this product once your order is delivered.",
+      media:
+        "Your review was saved, but some photos or videos didn't upload. Try adding them again.",
+      missingProduct:
+        "Open Write a review from a product or a delivered order.",
+    },
+    pickOrder: "Which order is this review for?",
+    pickOrderHelp:
+      "You bought this product more than once. Each order can have its own review.",
   },
 
   errors: {

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { isApiError } from "@/lib/api/client";
 import { serverGet, serverGetPaginated } from "@/lib/api/server";
+import type { Review, ReviewEligibility } from "@/lib/api/review-types";
 import type { Address, Order, OrderStatus, Wishlist } from "@/lib/api/types";
 
 /** Server-side reads for the account pages (timmbr-core, signed-in user). */
@@ -57,4 +58,72 @@ export function listAddresses() {
 
 export function getWishlist() {
   return serverGet<Wishlist>("/wishlist", { returnTo: "/account/wishlist" });
+}
+
+export const REVIEWS_PAGE_SIZE = 10;
+
+export function listReviews(page: number) {
+  return serverGetPaginated<Review>("/reviews/me", {
+    params: { page, limit: REVIEWS_PAGE_SIZE },
+    returnTo: "/account/reviews",
+  });
+}
+
+/** One of the user's reviews; 404 when it doesn't exist, isn't theirs, or the id is malformed. */
+export async function getReview(
+  reviewId: string,
+  returnTo: string,
+): Promise<Review> {
+  try {
+    return await serverGet<Review>(`/reviews/${encodeURIComponent(reviewId)}`, {
+      returnTo,
+    });
+  } catch (error) {
+    if (isApiError(error) && [400, 403, 404].includes(error.statusCode))
+      notFound();
+    throw error;
+  }
+}
+
+/** Whether the user may review this product (for one order, or listing their delivered orders). */
+export async function getReviewEligibility(
+  productId: string,
+  orderId: string | undefined,
+  returnTo: string,
+): Promise<ReviewEligibility> {
+  const query = new URLSearchParams({
+    productId,
+    ...(orderId ? { orderId } : {}),
+  });
+  try {
+    return await serverGet<ReviewEligibility>(`/reviews/eligibility?${query}`, {
+      returnTo,
+    });
+  } catch (error) {
+    // Malformed ids come back as 400: treat a hand-edited URL as not found.
+    if (isApiError(error) && error.statusCode === 400) notFound();
+    throw error;
+  }
+}
+
+/** Review ids for an order's lines, keyed by product (one review per product per order). */
+export async function getOrderReviewIds(
+  orderId: string,
+): Promise<Map<string, string>> {
+  const { data } = await serverGetPaginated<Review>("/reviews/me", {
+    params: { page: 1, limit: 100 },
+    returnTo: `/account/orders/${orderId}`,
+  });
+  return new Map(
+    data.filter((r) => r.orderId === orderId).map((r) => [r.productId, r.id]),
+  );
+}
+
+/** How many reviews the user has written; reads one row for the total. */
+export async function countReviews(): Promise<number> {
+  const { meta } = await serverGetPaginated<Review>("/reviews/me", {
+    params: { page: 1, limit: 1 },
+    returnTo: "/account",
+  });
+  return meta.total;
 }

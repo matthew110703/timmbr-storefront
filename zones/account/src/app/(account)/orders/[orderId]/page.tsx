@@ -20,7 +20,7 @@ import { OrderLineItem } from "@/components/OrderLineItem";
 import { DownloadInvoiceButton } from "@/components/DownloadInvoiceButton";
 import { PaymentStatusBadge } from "@/components/OrderStatusBadge";
 import { OrderTracker } from "@/components/OrderTracker";
-import { getOrder } from "@/lib/api/account";
+import { getOrder, getOrderReviewIds } from "@/lib/api/account";
 import { orderNumber } from "@/lib/orders";
 import { issuedReadyInvoice } from "@/lib/orders/issued-ready-invoice";
 import { strings } from "@/app/strings";
@@ -41,6 +41,11 @@ export async function generateMetadata({
 export default async function OrderPage({ params }: OrderPageProps) {
   const { orderId } = await params;
   const order = await getOrder(orderId);
+  const delivered = order.status === "DELIVERED";
+  // A reviews outage only hides the "Edit review" state, never the order.
+  const reviewIds = delivered
+    ? await getOrderReviewIds(order.id).catch(() => new Map<string, string>())
+    : new Map<string, string>();
   const invoice = issuedReadyInvoice(order);
   const money = (amount: number) => formatCurrency(amount, order.currency);
   const address = order.shippingAddress;
@@ -86,6 +91,11 @@ export default async function OrderPage({ params }: OrderPageProps) {
                     key={item.id}
                     item={item}
                     currency={order.currency}
+                    orderId={order.id}
+                    showReviewLink={delivered}
+                    reviewId={
+                      item.productId ? reviewIds.get(item.productId) : null
+                    }
                   />
                 ))}
               </ul>

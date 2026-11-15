@@ -16,6 +16,7 @@ import { strings } from "@/app/strings";
 const o = strings.account.overview;
 const summaries = {
   orders: o.orders(3, 1),
+  reviews: o.reviews(2),
   wishlist: o.wishlist(4),
   addresses: o.addresses(2, "Bengaluru"),
   security: o.security(true, true),
@@ -29,9 +30,12 @@ describe("AccountOverview", () => {
     );
     expect(
       hub.getAllByRole("link").map((link) => link.getAttribute("href")),
-    ).toEqual(["/orders", "/wishlist", "/addresses", "/security"]);
+    ).toEqual(["/orders", "/reviews", "/wishlist", "/addresses", "/security"]);
     expect(hub.getByRole("link", { name: /My orders/ })).toHaveTextContent(
       "3 orders · 1 awaiting payment",
+    );
+    expect(hub.getByRole("link", { name: /My reviews/ })).toHaveTextContent(
+      "2 reviews",
     );
     expect(hub.getByRole("link", { name: /Addresses/ })).toHaveTextContent(
       "2 saved · default in Bengaluru",
@@ -51,6 +55,8 @@ describe("overview summaries", () => {
   it.each([
     [o.orders(0, 0), "No orders yet"],
     [o.orders(1, 0), "1 order"],
+    [o.reviews(0), "No reviews yet"],
+    [o.reviews(1), "1 review"],
     [o.wishlist(0), "Nothing saved yet"],
     [o.wishlist(1), "1 saved piece"],
     [o.addresses(0), "No saved addresses"],
