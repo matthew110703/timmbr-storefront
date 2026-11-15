@@ -1,5 +1,6 @@
 import type { OptionPickerState } from "@timmbr/ui";
 import type { ProductDetail, ProductVariant } from "@/lib/api/types";
+import type { ProductReviewSummary } from "@/lib/api/review-types";
 
 /**
  * Product page logic, framework-free: which variant a URL means, what each option would lead
@@ -179,9 +180,14 @@ const AVAILABILITY: Record<ProductVariant["stock"], string> = {
 
 /**
  * schema.org structured data: a ProductGroup with one Product (and Offer) per variant, as
- * Google documents for variants on one page, plus the breadcrumb.
+ * Google documents for variants on one page, plus the breadcrumb. Published reviews add an
+ * aggregateRating (star snippets in search results).
  */
-export function productJsonLd(product: ProductDetail, origin: string) {
+export function productJsonLd(
+  product: ProductDetail,
+  origin: string,
+  reviews?: ProductReviewSummary | null,
+) {
   const url = `${origin}/products/${product.slug}`;
   const image = product.images.map((i) => i.url);
   const brand = product.brand && {
@@ -189,6 +195,14 @@ export function productJsonLd(product: ProductDetail, origin: string) {
     name: product.brand.name,
   };
   const variesBy = product.optionGroups.map((g) => g.name);
+  const aggregateRating = reviews?.ratingCount &&
+    reviews.ratingAvg != null && {
+      "@type": "AggregateRating",
+      ratingValue: Number(reviews.ratingAvg.toFixed(1)),
+      reviewCount: reviews.ratingCount,
+      bestRating: 5,
+      worstRating: 1,
+    };
   return [
     {
       "@context": "https://schema.org",
@@ -200,6 +214,7 @@ export function productJsonLd(product: ProductDetail, origin: string) {
       ...(image.length && { image }),
       ...(brand && { brand }),
       ...(variesBy.length && { variesBy }),
+      ...(aggregateRating && { aggregateRating }),
       hasVariant: product.variants.map((variant) => {
         const label = variantLabel(product, variant);
         return {

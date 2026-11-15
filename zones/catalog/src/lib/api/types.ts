@@ -33,6 +33,8 @@ export interface ListingProduct {
   /** The variant the price is for: what the card's wishlist heart saves. */
   defaultVariantId: string | null;
   coverImage: { url: string; alt: string | null } | null;
+  ratingAvg: number | null;
+  ratingCount: number;
 }
 
 export interface ListingFacetOption {

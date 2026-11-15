@@ -18,6 +18,7 @@ import {
   OptionPicker,
   Price,
   QuantityStepper,
+  Rating,
   StockMeter,
   Text,
 } from "@timmbr/ui";
@@ -25,6 +26,7 @@ import { Check, Heart, ShoppingBag, Truck } from "@timmbr/icons";
 import { cn } from "@timmbr/utils";
 import { strings } from "@/app/products/[slug]/strings";
 import type { ProductDetail, ProductVariant } from "@/lib/api/types";
+import type { ProductReviewSummary } from "@/lib/api/review-types";
 import { optionImages, optionStates } from "@/lib/product";
 import { TrustBadges } from "./TrustBadges";
 import { CART_HREF, useAddToCart } from "./useAddToCart";
@@ -35,6 +37,7 @@ export interface BuyBoxProps {
   variant: ProductVariant;
   onSelectOption: (key: string, value: string) => void;
   trust: { items: { icon?: string; label: string }[]; note?: string };
+  reviewSummary?: ProductReviewSummary;
   /** The buy buttons row (the mobile bar shows while it's off-screen). */
   actionsRef?: React.Ref<HTMLDivElement>;
   /** Shared with the mobile bar, so both add the same quantity. */
@@ -69,6 +72,7 @@ export function BuyBox({
   variant,
   onSelectOption,
   trust,
+  reviewSummary,
   actionsRef,
   quantity,
   onQuantityChange,
@@ -106,6 +110,23 @@ export function BuyBox({
         >
           {product.title}
         </Heading>
+        {reviewSummary &&
+          reviewSummary.ratingCount > 0 &&
+          reviewSummary.ratingAvg != null && (
+            <a
+              href="#product-reviews"
+              className="mt-1 inline-flex w-fit rounded-sm text-foreground transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              aria-label={strings.reviews.jumpToReviews(
+                reviewSummary.ratingAvg.toFixed(1),
+                reviewSummary.ratingCount,
+              )}
+            >
+              <Rating
+                value={reviewSummary.ratingAvg}
+                count={reviewSummary.ratingCount}
+              />
+            </a>
+          )}
         <Text variant="body-3" foreground="subtle">
           {product.brand && (
             <>

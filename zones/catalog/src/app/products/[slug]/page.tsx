@@ -8,6 +8,9 @@ import { getPdpTrust } from "@/lib/api/cms";
 import { getProduct } from "@/lib/api/product";
 import { productJsonLd, resolveVariant } from "@/lib/product";
 import { ProductView } from "@/components/Product/ProductView";
+import { ProductReviewsSkeleton } from "@/components/Product/ProductReviewsSection";
+import { ProductReviews } from "@/components/Product/ProductReviews";
+import { getProductReviewSummary } from "@/lib/api/reviews";
 import { RecentlyViewed } from "@/components/Product/RecentlyViewed";
 import {
   SimilarProducts,
@@ -65,6 +68,11 @@ export default async function ProductPage({
   if (result.status !== "ok") notFound();
   const { product } = result;
   const variant = resolveVariant(product, query);
+  // The buy box shows the rating, so the summary is awaited; a reviews outage
+  // only drops the rating line, never the product page.
+  const reviewSummary = await getProductReviewSummary(product.id).catch(
+    () => null,
+  );
 
   const trust = {
     items: trustSection?.items?.length
@@ -94,8 +102,18 @@ export default async function ProductPage({
           product={product}
           initialVariantId={variant.id}
           trust={trust}
+          reviewSummary={reviewSummary ?? undefined}
         />
       </div>
+      {reviewSummary && (
+        <Suspense fallback={<ProductReviewsSkeleton />}>
+          <ProductReviews
+            productId={product.id}
+            productSlug={product.slug}
+            summary={reviewSummary}
+          />
+        </Suspense>
+      )}
       <Suspense fallback={<SimilarProductsSkeleton />}>
         <SimilarProducts
           categorySlug={product.categorySlug}
@@ -109,10 +127,9 @@ export default async function ProductPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd(product, origin())).replace(
-            /</g,
-            "\\u003c",
-          ),
+          __html: JSON.stringify(
+            productJsonLd(product, origin(), reviewSummary),
+          ).replace(/</g, "\\u003c"),
         }}
       />
     </div>

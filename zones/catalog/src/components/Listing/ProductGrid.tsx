@@ -27,6 +27,11 @@ export function ProductGrid({ products }: { products: ListingProduct[] }) {
           currency={product.currency}
           badge={product.inStock ? undefined : copy.outOfStock}
           optionsLabel={product.hasMultipleVariants ? copy.options : undefined}
+          rating={
+            product.ratingCount > 0 && product.ratingAvg != null
+              ? { value: product.ratingAvg, count: product.ratingCount }
+              : undefined
+          }
           imageSizes="(min-width: 1440px) 340px, (min-width: 1024px) 26vw, 50vw"
           eager={index < EAGER_COUNT}
         />

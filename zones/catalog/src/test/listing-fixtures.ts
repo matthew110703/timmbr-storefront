@@ -4,24 +4,29 @@ import type { Listing, ListingProduct } from "@/lib/api/types";
 export const product = (
   i: number,
   overrides: Partial<ListingProduct> = {},
-): ListingProduct => ({
-  id: `p${i}`,
-  slug: `product-${i}`,
-  title: `Product ${i}`,
-  brandName: "Oakline",
-  price: 10000 + i,
-  compareAtPrice: null,
-  currency: "INR",
-  discountPct: 0,
-  hasMultipleVariants: false,
-  inStock: true,
-  defaultVariantId: `v${i}`,
-  coverImage: {
-    url: `https://pub-dc2a8fc90be54a65b2d2000bed9fc8d2.r2.dev/p${i}.jpg`,
-    alt: null,
-  },
-  ...overrides,
-});
+): ListingProduct => {
+  const { ratingAvg = null, ratingCount = 0, ...rest } = overrides;
+  return {
+    id: `p${i}`,
+    slug: `product-${i}`,
+    title: `Product ${i}`,
+    brandName: "Oakline",
+    price: 10000 + i,
+    compareAtPrice: null,
+    currency: "INR",
+    discountPct: 0,
+    hasMultipleVariants: false,
+    inStock: true,
+    defaultVariantId: `v${i}`,
+    coverImage: {
+      url: `https://pub-dc2a8fc90be54a65b2d2000bed9fc8d2.r2.dev/p${i}.jpg`,
+      alt: null,
+    },
+    ratingAvg,
+    ratingCount,
+    ...rest,
+  };
+};
 
 /** A category listing (Living Room) with teak selected and a price range applied. */
 export const listingFixture = (overrides: Partial<Listing> = {}): Listing => ({

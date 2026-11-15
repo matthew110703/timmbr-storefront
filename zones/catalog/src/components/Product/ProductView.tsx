@@ -6,6 +6,7 @@ import { useCartQuantity } from "@timmbr/auth";
 import { ProductGallery } from "@timmbr/ui";
 import { strings } from "@/app/products/[slug]/strings";
 import type { ProductDetail } from "@/lib/api/types";
+import type { ProductReviewSummary } from "@/lib/api/review-types";
 import { selectOption, variantHref, variantImages } from "@/lib/product";
 import { BuyBox } from "./BuyBox";
 import { MobileBuyBar } from "./MobileBuyBar";
@@ -18,6 +19,7 @@ export interface ProductViewProps {
   /** The variant the URL asked for (resolved on the server, so the first paint is right). */
   initialVariantId: string;
   trust: { items: { icon?: string; label: string }[]; note?: string };
+  reviewSummary?: ProductReviewSummary;
 }
 
 /**
@@ -29,6 +31,7 @@ export function ProductView({
   product,
   initialVariantId,
   trust,
+  reviewSummary,
 }: ProductViewProps) {
   const [variantId, setVariantId] = React.useState(initialVariantId);
   const variant =
@@ -119,6 +122,7 @@ export function ProductView({
             variant={variant}
             onSelectOption={onSelectOption}
             trust={trust}
+            reviewSummary={reviewSummary}
             actionsRef={actionsRef}
             quantity={boundedQuantity}
             onQuantityChange={(next) => {

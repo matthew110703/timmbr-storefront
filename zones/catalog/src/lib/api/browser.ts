@@ -25,3 +25,5 @@ export const wishlistApi = {
   remove: (variantId: string) =>
     core.delete(`/wishlist/items/${variantId}`, NO_STORE),
 };
+
+export { reviewApi } from "./review-browser";

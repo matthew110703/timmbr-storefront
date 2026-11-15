@@ -196,3 +196,39 @@ describe("productJsonLd", () => {
     expect(breadcrumb.itemListElement).toHaveLength(2);
   });
 });
+
+describe("productJsonLd aggregateRating", () => {
+  const summary = {
+    ratingAvg: 4.26,
+    ratingCount: 12,
+    rating1Count: 0,
+    rating2Count: 1,
+    rating3Count: 1,
+    rating4Count: 4,
+    rating5Count: 6,
+  };
+
+  it("adds the rating when the product has published reviews", () => {
+    const [group] = productJsonLd(
+      product,
+      "https://shop.test",
+      summary,
+    ) as unknown as [Record<string, unknown>];
+    expect(group.aggregateRating).toEqual({
+      "@type": "AggregateRating",
+      ratingValue: 4.3,
+      reviewCount: 12,
+      bestRating: 5,
+      worstRating: 1,
+    });
+  });
+
+  it("leaves it out without reviews", () => {
+    const [group] = productJsonLd(product, "https://shop.test", {
+      ...summary,
+      ratingAvg: null,
+      ratingCount: 0,
+    }) as unknown as [Record<string, unknown>];
+    expect(group).not.toHaveProperty("aggregateRating");
+  });
+});
