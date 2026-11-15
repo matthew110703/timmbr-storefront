@@ -14,8 +14,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/icons":
-        specifier: 1.7.0
-        version: 1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.8.0
+        version: 1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/motion":
         specifier: 1.2.6
         version: 1.2.6(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
@@ -26,8 +26,8 @@ importers:
         specifier: link:../timmbr-ds/packages/config-typescript
         version: link:../timmbr-ds/packages/config-typescript
       "@timmbr/ui":
-        specifier: 1.17.6
-        version: 1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.19.0
+        version: 1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/utils":
         specifier: 1.6.0
         version: 1.6.0
@@ -67,16 +67,16 @@ importers:
         version: 0.13.11(typescript@5.9.3)(zod@3.25.76)
       "@timmbr/auth":
         specifier: 1.4.7
-        version: 1.4.7(@timmbr/ui@1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 1.4.7(@timmbr/ui@1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/cms":
         specifier: 1.0.2
-        version: 1.0.2(d54ae5ba816c840e576e4843b5d4f481)
+        version: 1.0.2(672969a9ff7d831a68274e4bed1b5b53)
       "@timmbr/hooks":
         specifier: 1.3.0
         version: 1.3.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/icons":
-        specifier: 1.7.0
-        version: 1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.8.0
+        version: 1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/motion":
         specifier: 1.2.6
         version: 1.2.6(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
@@ -84,8 +84,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0
       "@timmbr/ui":
-        specifier: 1.17.6
-        version: 1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.19.0
+        version: 1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/utils":
         specifier: 1.6.0
         version: 1.6.0
@@ -164,16 +164,16 @@ importers:
         version: 0.13.11(typescript@5.9.3)(zod@3.25.76)
       "@timmbr/auth":
         specifier: 1.4.7
-        version: 1.4.7(@timmbr/ui@1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 1.4.7(@timmbr/ui@1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/cms":
         specifier: 1.0.2
-        version: 1.0.2(d54ae5ba816c840e576e4843b5d4f481)
+        version: 1.0.2(672969a9ff7d831a68274e4bed1b5b53)
       "@timmbr/hooks":
         specifier: 1.3.0
         version: 1.3.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/icons":
-        specifier: 1.7.0
-        version: 1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.8.0
+        version: 1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/motion":
         specifier: 1.2.6
         version: 1.2.6(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
@@ -181,8 +181,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0
       "@timmbr/ui":
-        specifier: 1.17.6
-        version: 1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.19.0
+        version: 1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/utils":
         specifier: 1.6.0
         version: 1.6.0
@@ -258,16 +258,16 @@ importers:
         version: 0.13.11(typescript@5.9.3)(zod@3.25.76)
       "@timmbr/auth":
         specifier: 1.4.7
-        version: 1.4.7(@timmbr/ui@1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 1.4.7(@timmbr/ui@1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/cms":
         specifier: 1.0.2
-        version: 1.0.2(d54ae5ba816c840e576e4843b5d4f481)
+        version: 1.0.2(672969a9ff7d831a68274e4bed1b5b53)
       "@timmbr/hooks":
         specifier: 1.3.0
         version: 1.3.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/icons":
-        specifier: 1.7.0
-        version: 1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.8.0
+        version: 1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/motion":
         specifier: 1.2.6
         version: 1.2.6(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
@@ -278,8 +278,8 @@ importers:
         specifier: 1.3.0
         version: 1.3.0
       "@timmbr/ui":
-        specifier: 1.17.6
-        version: 1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.19.0
+        version: 1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/utils":
         specifier: 1.6.0
         version: 1.6.0
@@ -355,16 +355,16 @@ importers:
         version: 0.13.11(typescript@5.9.3)(zod@3.25.76)
       "@timmbr/auth":
         specifier: 1.4.7
-        version: 1.4.7(@timmbr/ui@1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 1.4.7(@timmbr/ui@1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/cms":
         specifier: 1.0.2
-        version: 1.0.2(d54ae5ba816c840e576e4843b5d4f481)
+        version: 1.0.2(672969a9ff7d831a68274e4bed1b5b53)
       "@timmbr/icons":
-        specifier: 1.7.0
-        version: 1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.8.0
+        version: 1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/ui":
-        specifier: 1.17.6
-        version: 1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        specifier: 1.19.0
+        version: 1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       lucide-react:
         specifier: ^1.47.0
         version: 1.47.0(react@19.0.0)
@@ -639,6 +639,25 @@ packages:
         integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==,
       }
     engines: { node: ">=18" }
+
+  "@date-fns/tz@1.5.0":
+    resolution:
+      {
+        integrity: sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==,
+      }
+
+  "@daypicker/react@10.0.2":
+    resolution:
+      {
+        integrity: sha512-Z/gvGXnc/xjRr5Z6l9OhIey00C7kwbIyJ85Pff9B9EWDkjTlkTQztB3qeylmGJDQ9xmxRJUV1W+02rskqarUBw==,
+      }
+    engines: { node: ">=18" }
+    peerDependencies:
+      "@types/react": ">=16.8.0"
+      react: ">=16.8.0"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
 
   "@emnapi/core@1.10.0":
     resolution:
@@ -2689,10 +2708,10 @@ packages:
       react: ">=18.0.0"
       react-dom: ">=18.0.0"
 
-  "@timmbr/icons@1.7.0":
+  "@timmbr/icons@1.8.0":
     resolution:
       {
-        integrity: sha512-eTBV2fU58YKYpZN7CNPrpycE+TcjjU3ZIyjhEwLORFwB0yYmatkJpmnGeBWdIN9IIE75HXVZcck7wvPIyzXRVg==,
+        integrity: sha512-tta5XGew6ugNCU71riQtNgxQiaSm6zpTj5fMHz+Uusbmub7EDxcQcjQWcHviLyCLS83QaBxGNCsb/lHDm5EYOw==,
       }
     peerDependencies:
       react: ">=18.0.0"
@@ -2723,10 +2742,10 @@ packages:
         integrity: sha512-y3MUU8QdWiApdSKSYvWXdAd0sPCzGzEtf8co7niDpYU0IMMhNALToInCLl00aH1rOccan1/+XzSQZSX2wwaVlw==,
       }
 
-  "@timmbr/ui@1.17.6":
+  "@timmbr/ui@1.19.0":
     resolution:
       {
-        integrity: sha512-aXyZO24gCcLOMQF50L0EBKe6KQPaRfVSNPrw/0AQIYtZ/Bx9i+BZGi1ErIjB2WUq+lPWe8UO1QrzAjqJza+BQw==,
+        integrity: sha512-Qu2a6y71XSkEzw2mqM33jP795JBqq0KpSD0HbWUowtyl6K4t7S/uYaA7aPLfHvcs36rO+sMbvxxbb2IghJ4eJg==,
       }
     peerDependencies:
       next: ">=13.0.0 || >=14.0.0 || >=15.0.0 || >=16.0.0"
@@ -3943,6 +3962,12 @@ packages:
         integrity: sha512-BS8PfmtDGnrgYdOonGZQdLZslWIeCGFP9tpan0hi1Co2Zr2NKADsvGYA8XxuG/4UWgJ6Cjtv+YJnB6MM69QGlQ==,
       }
     engines: { node: ">= 0.4" }
+
+  date-fns@4.4.0:
+    resolution:
+      {
+        integrity: sha512-+1UMbeh68lH1SegH83CGWwpb6OHHbpSgr3+s5Eww5M4CAgswBpoWS0AjTOfEJ33HiYKz1hdj/KTFprzXHmq/6w==,
+      }
 
   debug@3.2.7:
     resolution:
@@ -6021,6 +6046,19 @@ packages:
         integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==,
       }
 
+  react-day-picker@10.0.2:
+    resolution:
+      {
+        integrity: sha512-QetiKtZWE9Uaw/pM/SYNv6WPYOTRnSJ2puL0GgwkmUFMIwiY0dtjH1W4B7DOVXVNQM0ZOClGpH/heOfBSzWeiA==,
+      }
+    engines: { node: ">=18" }
+    peerDependencies:
+      "@types/react": ">=16.8.0"
+      react: ">=16.8.0"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+
   react-dom@19.0.0:
     resolution:
       {
@@ -7232,6 +7270,15 @@ snapshots:
 
   "@csstools/css-tokenizer@3.0.4": {}
 
+  "@date-fns/tz@1.5.0": {}
+
+  "@daypicker/react@10.0.2(@types/react@19.3.0)(react@19.0.0)":
+    dependencies:
+      react: 19.0.0
+      react-day-picker: 10.0.2(@types/react@19.3.0)(react@19.0.0)
+    optionalDependencies:
+      "@types/react": 19.3.0
+
   "@emnapi/core@1.10.0":
     dependencies:
       "@emnapi/wasi-threads": 1.2.1
@@ -8352,7 +8399,7 @@ snapshots:
       "@types/react": 19.3.0
       "@types/react-dom": 19.3.0(@types/react@19.3.0)
 
-  "@timmbr/auth@1.4.7(@timmbr/ui@1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)":
+  "@timmbr/auth@1.4.7(@timmbr/ui@1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)":
     dependencies:
       "@timmbr/hooks": 1.3.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/icons": 1.6.1(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
@@ -8360,14 +8407,14 @@ snapshots:
       react: 19.0.0
       react-dom: 19.0.0(react@19.0.0)
     optionalDependencies:
-      "@timmbr/ui": 1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      "@timmbr/ui": 1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
 
-  "@timmbr/cms@1.0.2(d54ae5ba816c840e576e4843b5d4f481)":
+  "@timmbr/cms@1.0.2(672969a9ff7d831a68274e4bed1b5b53)":
     dependencies:
-      "@timmbr/auth": 1.4.7(@timmbr/ui@1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      "@timmbr/auth": 1.4.7(@timmbr/ui@1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/hooks": 1.3.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      "@timmbr/icons": 1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      "@timmbr/ui": 1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      "@timmbr/icons": 1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      "@timmbr/ui": 1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/utils": 1.6.0
       next: 16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       react: 19.0.0
@@ -8385,7 +8432,7 @@ snapshots:
       react: 19.0.0
       react-dom: 19.0.0(react@19.0.0)
 
-  "@timmbr/icons@1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)":
+  "@timmbr/icons@1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)":
     dependencies:
       "@timmbr/utils": 1.6.0
       lucide-react: 1.47.0(react@19.0.0)
@@ -8407,8 +8454,9 @@ snapshots:
 
   "@timmbr/theme@1.3.0": {}
 
-  "@timmbr/ui@1.17.6(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)":
+  "@timmbr/ui@1.19.0(@tiptap/pm@2.27.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(next@16.3.5(@babel/core@7.29.7(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@22.20.4)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)":
     dependencies:
+      "@daypicker/react": 10.0.2(@types/react@19.3.0)(react@19.0.0)
       "@radix-ui/react-accordion": 1.2.20(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@radix-ui/react-alert-dialog": 1.1.23(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@radix-ui/react-avatar": 1.2.6(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
@@ -8428,7 +8476,7 @@ snapshots:
       "@radix-ui/react-tooltip": 1.2.16(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@tanstack/react-table": 8.21.3(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/hooks": 1.3.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
-      "@timmbr/icons": 1.7.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+      "@timmbr/icons": 1.8.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/motion": 1.2.6(motion@12.43.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0))(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@timmbr/theme": 1.3.0
       "@timmbr/utils": 1.6.0
@@ -8441,6 +8489,7 @@ snapshots:
       "@tiptap/react": 2.27.3(@tiptap/core@2.27.3(@tiptap/pm@2.27.3))(@tiptap/pm@2.27.3)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       "@tiptap/starter-kit": 2.27.3
       class-variance-authority: 0.7.1
+      date-fns: 4.4.0
       input-otp: 1.5.0(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
       react: 19.0.0
       react-dom: 19.0.0(react@19.0.0)
@@ -9206,6 +9255,8 @@ snapshots:
       call-bound: 1.0.4
       es-errors: 1.3.0
       is-data-view: 1.0.2
+
+  date-fns@4.4.0: {}
 
   debug@3.2.7(supports-color@7.2.0):
     dependencies:
@@ -10598,6 +10649,14 @@ snapshots:
   punycode@2.3.1: {}
 
   queue-microtask@1.2.3: {}
+
+  react-day-picker@10.0.2(@types/react@19.3.0)(react@19.0.0):
+    dependencies:
+      "@date-fns/tz": 1.5.0
+      date-fns: 4.4.0
+      react: 19.0.0
+    optionalDependencies:
+      "@types/react": 19.3.0
 
   react-dom@19.0.0(react@19.0.0):
     dependencies:
