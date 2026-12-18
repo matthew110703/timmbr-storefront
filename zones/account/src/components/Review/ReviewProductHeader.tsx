@@ -50,7 +50,9 @@ export function ReviewProductHeader({
       meta={
         placedAt
           ? strings.reviews.ordered(number, formatDate(placedAt, "date"))
-          : strings.orders.number(number)
+          : number.startsWith("#")
+            ? `Order ${number}`
+            : strings.orders.number(number)
       }
       aside={aside}
     />

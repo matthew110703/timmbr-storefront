@@ -20,12 +20,18 @@ export function parseOrderFilter(
   return key && key in ORDER_FILTERS ? (key as OrderFilter) : "all";
 }
 
-/**
- * Short, readable order reference. Core has no order-number field yet, so
- * show the first 8 characters of the id (all in one place, easy to swap).
- */
+/** Fallback `#TMB-XXXXXXXX` when core has not sent `orderNumber`. */
 export function orderNumber(orderId: string): string {
-  return orderId.replace(/-/g, "").slice(0, 8).toUpperCase();
+  return `#TMB-${orderId.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+}
+
+/** Customer-facing order label for headings and links. */
+export function orderReference(order: {
+  id: string;
+  orderNumber?: string | null;
+}): string {
+  const ref = order.orderNumber?.trim() || orderNumber(order.id);
+  return ref.startsWith("#") ? `Order ${ref}` : strings.orders.number(ref);
 }
 
 type Tone = NonNullable<BadgeProps["variant"]>;
@@ -66,8 +72,8 @@ export function paymentStatusDisplay(status: PaymentStatus) {
 }
 
 /**
- * Steps for the order tracker. Normal path: Placed → Confirmed → Shipped →
- * Delivered. Cancelled and returned orders end with a failed step.
+ * Steps for the order tracker. Normal path: Placed → Confirmed → Processing →
+ * Shipped → Delivered. Cancelled and returned orders end with a failed step.
  */
 export function orderTracker(status: OrderStatus): {
   steps: { id: string; label: string }[];
@@ -78,6 +84,7 @@ export function orderTracker(status: OrderStatus): {
   const normal = [
     { id: "placed", label: t.placed },
     { id: "confirmed", label: t.confirmed },
+    { id: "processing", label: t.processing },
     { id: "shipped", label: t.shipped },
     { id: "delivered", label: t.delivered },
   ];
@@ -85,12 +92,12 @@ export function orderTracker(status: OrderStatus): {
     case "PENDING":
       return { steps: normal, current: 0, failed: false };
     case "CONFIRMED":
-    case "PROCESSING":
       return { steps: normal, current: 1, failed: false };
-    case "SHIPPED":
+    case "PROCESSING":
       return { steps: normal, current: 2, failed: false };
+    case "SHIPPED":
+      return { steps: normal, current: 3, failed: false };
     case "DELIVERED":
-      // Every step done
       return { steps: normal, current: normal.length, failed: false };
     case "CANCELLED":
       return {
@@ -101,8 +108,39 @@ export function orderTracker(status: OrderStatus): {
     case "RETURNED":
       return {
         steps: [...normal, { id: "returned", label: t.returned }],
-        current: 4,
+        current: normal.length,
         failed: true,
       };
   }
+}
+
+const ACTIVITY_EVENT_ALIASES: Record<
+  string,
+  keyof typeof strings.orders.activity.events
+> = {
+  STATUS_TRANSITION: "STATUS_TRANSITION",
+  CUSTOMER_UPDATE: "CUSTOMER_UPDATE",
+  ORDER_DISPATCHED: "ORDER_DISPATCHED",
+  ORDER_DELIVERED: "ORDER_DELIVERED",
+  CANCELLATION_EXECUTED: "CANCELLATION_EXECUTED",
+  CANCELLATION_APPROVED: "CANCELLATION_APPROVED",
+};
+
+/** Title for a customer-visible activity row. */
+export function activityEventTitle(eventType: string): string {
+  const key = ACTIVITY_EVENT_ALIASES[eventType.toUpperCase()];
+  if (key) return strings.orders.activity.events[key];
+  return eventType
+    .split("_")
+    .map((w) => w.charAt(0) + w.slice(1).toLowerCase())
+    .join(" ");
+}
+
+export function paymentMethodLabel(
+  provider: string | null | undefined,
+): string | null {
+  if (!provider) return null;
+  const key =
+    provider.toUpperCase() as keyof typeof strings.orders.paymentMethod;
+  return strings.orders.paymentMethod[key] ?? provider;
 }

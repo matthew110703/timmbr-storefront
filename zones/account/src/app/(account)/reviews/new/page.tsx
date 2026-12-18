@@ -13,7 +13,7 @@ import { ArrowLeft, ChevronRight } from "@timmbr/icons";
 import { formatDate } from "@timmbr/utils";
 import { ReviewComposer, ReviewProductHeader } from "@/components/Review";
 import { getOrder, getReviewEligibility } from "@/lib/api/account";
-import { orderNumber } from "@/lib/orders";
+import { orderReference } from "@/lib/orders";
 import { itemTitle } from "@/lib/user";
 import {
   publicAccountReviewPath,
@@ -170,7 +170,7 @@ export default async function NewReviewPage({
               size="sm"
               titleAs="p"
               className="rounded-lg border border-grey-200 p-3 dark:border-grey-800"
-              title={strings.orders.number(orderNumber(o.orderId))}
+              title={orderReference({ id: o.orderId })}
               meta={formatDate(o.placedAt, "date")}
               aside={
                 <span className="inline-flex items-center gap-1 text-body-3 font-medium text-primary">

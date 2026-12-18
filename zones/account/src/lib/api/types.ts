@@ -88,8 +88,17 @@ export interface InvoiceDownload {
   expiresIn: number;
 }
 
+export interface OrderActivity {
+  id: string;
+  eventType: string;
+  description: string;
+  updateCategory: string | null;
+  createdAt: string;
+}
+
 export interface Order {
   id: string;
+  orderNumber?: string;
   status: OrderStatus;
   subtotal: number;
   discount: number;
@@ -97,7 +106,10 @@ export interface Order {
   tax: number;
   grandTotal: number;
   currency: string;
+  paymentMethod: string | null;
+  installationRequired?: boolean;
   shippingAddress: OrderAddress | null;
+  billingAddress?: OrderAddress | null;
   placedAt: string | null;
   expiresAt: string | null;
   createdAt: string;

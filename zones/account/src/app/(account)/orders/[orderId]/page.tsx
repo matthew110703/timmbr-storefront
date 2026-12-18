@@ -16,12 +16,19 @@ import {
   Text,
 } from "@timmbr/ui";
 import { formatCurrency, formatDate } from "@timmbr/utils";
+import { OrderActivityList } from "@/components/OrderActivityList";
+import { OrderAddressBlock } from "@/components/OrderAddressBlock";
 import { OrderLineItem } from "@/components/OrderLineItem";
 import { DownloadInvoiceButton } from "@/components/DownloadInvoiceButton";
 import { PaymentStatusBadge } from "@/components/OrderStatusBadge";
 import { OrderTracker } from "@/components/OrderTracker";
-import { getOrder, getOrderReviewIds } from "@/lib/api/account";
-import { orderNumber } from "@/lib/orders";
+import {
+  getOrder,
+  getOrderActivities,
+  getOrderReviewIds,
+} from "@/lib/api/account";
+import { orderNumber, orderReference, paymentMethodLabel } from "@/lib/orders";
+import { invoicePendingMessage } from "@/lib/orders/invoice-status";
 import { issuedReadyInvoice } from "@/lib/orders/issued-ready-invoice";
 import { strings } from "@/app/strings";
 
@@ -35,21 +42,31 @@ export async function generateMetadata({
   params,
 }: OrderPageProps): Promise<Metadata> {
   const { orderId } = await params;
-  return { title: `${t.number(orderNumber(orderId))} | timmbr` };
+  return {
+    title: `${t.number(orderNumber(orderId).replace(/^#/, ""))} | timmbr`,
+  };
 }
 
 export default async function OrderPage({ params }: OrderPageProps) {
   const { orderId } = await params;
-  const order = await getOrder(orderId);
+  const [order, activities] = await Promise.all([
+    getOrder(orderId),
+    getOrderActivities(orderId),
+  ]);
   const delivered = order.status === "DELIVERED";
   // A reviews outage only hides the "Edit review" state, never the order.
   const reviewIds = delivered
     ? await getOrderReviewIds(order.id).catch(() => new Map<string, string>())
     : new Map<string, string>();
   const invoice = issuedReadyInvoice(order);
+  const invoicePending = invoicePendingMessage(order.invoice);
   const money = (amount: number) => formatCurrency(amount, order.currency);
-  const address = order.shippingAddress;
+  const shippingAddress = order.shippingAddress;
+  const billingAddress = order.billingAddress;
   const payment = order.payments?.[0];
+  const methodLabel = paymentMethodLabel(
+    order.paymentMethod ?? payment?.provider ?? null,
+  );
   const d = t.detail;
 
   return (
@@ -58,7 +75,7 @@ export default async function OrderPage({ params }: OrderPageProps) {
         as="h2"
         // Same app: LinkButton adds the /account base path.
         back={{ href: "/orders", label: d.back }}
-        title={t.number(orderNumber(order.id))}
+        title={orderReference(order)}
         description={t.placedOn(
           formatDate(order.placedAt ?? order.createdAt, "dateTime"),
         )}
@@ -66,6 +83,12 @@ export default async function OrderPage({ params }: OrderPageProps) {
           invoice ? <DownloadInvoiceButton invoice={invoice} /> : undefined
         }
       />
+
+      {invoicePending ? (
+        <Alert variant="info" size="sm">
+          {invoicePending}
+        </Alert>
+      ) : null}
 
       <Card padding="lg">
         <Stack gap={4}>
@@ -76,6 +99,15 @@ export default async function OrderPage({ params }: OrderPageProps) {
             </Alert>
           )}
         </Stack>
+      </Card>
+
+      <Card sectioned padding="sm">
+        <CardHeader>
+          <CardTitle>{d.updates}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <OrderActivityList activities={activities} />
+        </CardContent>
       </Card>
 
       <Grid cols={1} gap={6} template={{ xl: "minmax(0,1fr) 20rem" }}>
@@ -109,6 +141,11 @@ export default async function OrderPage({ params }: OrderPageProps) {
               <CardTitle>{d.summary}</CardTitle>
             </CardHeader>
             <CardContent>
+              {order.installationRequired ? (
+                <Text variant="body-2" foreground="muted" className="mb-3">
+                  {t.installationNote}
+                </Text>
+              ) : null}
               <DataList size="sm" orientation="justified">
                 <DataListItem>
                   <DataListLabel>{d.subtotal}</DataListLabel>
@@ -149,6 +186,12 @@ export default async function OrderPage({ params }: OrderPageProps) {
                     )}
                   </DataListValue>
                 </DataListItem>
+                {methodLabel ? (
+                  <DataListItem>
+                    <DataListLabel>{d.paymentMethod}</DataListLabel>
+                    <DataListValue>{methodLabel}</DataListValue>
+                  </DataListItem>
+                ) : null}
               </DataList>
               {order.tax > 0 && (
                 <Text variant="caption" foreground="muted">
@@ -158,33 +201,24 @@ export default async function OrderPage({ params }: OrderPageProps) {
             </CardContent>
           </Card>
 
-          {address && (
+          {shippingAddress && (
             <Card sectioned padding="sm">
               <CardHeader>
                 <CardTitle>{d.shippingAddress}</CardTitle>
               </CardHeader>
               <CardContent>
-                <Text asChild variant="body-2" italic={false}>
-                  <address>
-                    <Stack gap={1}>
-                      <Stack gap={0.5}>
-                        <Text as="span" variant="body-2-medium">
-                          {address.firstName} {address.lastName}
-                        </Text>
-                        <span>{address.line1}</span>
-                        {address.line2 && <span>{address.line2}</span>}
-                        <span>
-                          {address.city}, {address.state} {address.postalCode}
-                        </span>
-                      </Stack>
-                      {address.phone && (
-                        <Text as="span" variant="body-2" foreground="muted">
-                          {address.phone}
-                        </Text>
-                      )}
-                    </Stack>
-                  </address>
-                </Text>
+                <OrderAddressBlock address={shippingAddress} />
+              </CardContent>
+            </Card>
+          )}
+
+          {billingAddress && (
+            <Card sectioned padding="sm">
+              <CardHeader>
+                <CardTitle>{d.billingAddress}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <OrderAddressBlock address={billingAddress} />
               </CardContent>
             </Card>
           )}

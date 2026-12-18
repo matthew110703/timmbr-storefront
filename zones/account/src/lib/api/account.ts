@@ -2,7 +2,13 @@ import { notFound } from "next/navigation";
 import { isApiError } from "@/lib/api/client";
 import { serverGet, serverGetPaginated } from "@/lib/api/server";
 import type { Review, ReviewEligibility } from "@/lib/api/review-types";
-import type { Address, Order, OrderStatus, Wishlist } from "@/lib/api/types";
+import type {
+  Address,
+  Order,
+  OrderActivity,
+  OrderStatus,
+  Wishlist,
+} from "@/lib/api/types";
 
 /** Server-side reads for the account pages (timmbr-core, signed-in user). */
 
@@ -49,6 +55,20 @@ export async function getOrder(orderId: string): Promise<Order> {
     if (isApiError(error) && [400, 403, 404].includes(error.statusCode))
       notFound();
     throw error;
+  }
+}
+
+/** Customer-visible order timeline entries; empty when unavailable. */
+export async function getOrderActivities(
+  orderId: string,
+): Promise<OrderActivity[]> {
+  try {
+    return await serverGet<OrderActivity[]>(
+      `/orders/${encodeURIComponent(orderId)}/activities`,
+      { returnTo: `/account/orders/${orderId}` },
+    );
+  } catch {
+    return [];
   }
 }
 

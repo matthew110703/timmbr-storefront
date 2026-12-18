@@ -19,7 +19,9 @@ const item = (n: number) => ({
 
 const order: Order = {
   id: "8f2a91c3-77b0-4e2a-9c1d-000000000000",
+  orderNumber: "#TMB-8F2A91C3",
   status: "SHIPPED",
+  paymentMethod: "RAZORPAY",
   subtotal: 3000,
   discount: 0,
   shippingFee: 0,
@@ -32,6 +34,16 @@ const order: Order = {
   createdAt: "2026-10-07T10:00:00.000Z",
   invoice: null,
   items: [item(1), item(2), item(3)],
+  payments: [
+    {
+      id: "pay-1",
+      status: "PAID",
+      amount: 3540,
+      currency: "INR",
+      provider: "RAZORPAY",
+      createdAt: "2026-10-07T10:15:00.000Z",
+    },
+  ],
 };
 
 describe("OrderCard", () => {
@@ -39,7 +51,10 @@ describe("OrderCard", () => {
     render(<OrderCard order={order} />);
 
     expect(
-      screen.getByRole("heading", { name: strings.orders.number("8F2A91C3") }),
+      screen.getByRole("heading", { name: "Order #TMB-8F2A91C3" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(strings.orders.paymentStatus.PAID),
     ).toBeInTheDocument();
     expect(screen.getByText(strings.orders.status.SHIPPED)).toBeInTheDocument();
     expect(screen.getByText("₹3,540")).toBeInTheDocument();

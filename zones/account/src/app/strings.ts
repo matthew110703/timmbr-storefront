@@ -129,9 +129,15 @@ export const strings = {
       next: "Next",
       page: (page: number, total: number) => `Page ${page} of ${total}`,
     },
+    installationNote:
+      "Installation included — our team will coordinate after delivery.",
+    paymentMethod: {
+      RAZORPAY: "Razorpay",
+    },
     detail: {
       back: "All orders",
       progress: "Order progress",
+      updates: "Order updates",
       items: "Items",
       summary: "Order summary",
       subtotal: "Subtotal",
@@ -141,10 +147,30 @@ export const strings = {
       total: "Total",
       free: "Free",
       shippingAddress: "Shipping address",
+      billingAddress: "Billing address",
       paymentStatus: "Payment",
+      paymentMethod: "Payment method",
       noPayment: "Not started",
       downloadInvoice: "Download invoice",
       invoiceError: "Couldn't download the invoice. Try again.",
+      invoiceStatus: {
+        preparing: (number: string) =>
+          `Invoice ${number} is being prepared. You can download it here once it's ready.`,
+        failed: (number: string) =>
+          `Invoice ${number} could not be generated. Contact support if you need a copy.`,
+      },
+    },
+    activity: {
+      empty:
+        "No updates yet. When something changes on your order, it will show up here.",
+      events: {
+        STATUS_TRANSITION: "Status update",
+        CUSTOMER_UPDATE: "Message from timmbr",
+        ORDER_DISPATCHED: "Dispatched",
+        ORDER_DELIVERED: "Delivered",
+        CANCELLATION_EXECUTED: "Order cancelled",
+        CANCELLATION_APPROVED: "Cancellation confirmed",
+      },
     },
     status: {
       PENDING: "Awaiting payment",
@@ -167,6 +193,7 @@ export const strings = {
     tracker: {
       placed: "Placed",
       confirmed: "Confirmed",
+      processing: "Processing",
       shipped: "Shipped",
       delivered: "Delivered",
       cancelled: "Cancelled",
@@ -394,7 +421,10 @@ export const strings = {
     writeForOrder: "Write a review",
     editReview: "Edit review",
     viewProduct: "View product",
-    ordered: (number: string, date: string) => `Order #${number} · ${date}`,
+    ordered: (ref: string, date: string) =>
+      ref.startsWith("#")
+        ? `Order ${ref} · ${date}`
+        : `Order #${ref} · ${date}`,
     empty: {
       title: "No reviews yet",
       body: "Once an order is delivered you can review what you bought from the order page.",

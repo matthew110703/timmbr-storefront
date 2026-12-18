@@ -19,8 +19,11 @@ import {
 import { ArrowRight } from "@timmbr/icons";
 import { formatDate } from "@timmbr/utils";
 import { OrderLineItem } from "@/components/OrderLineItem";
-import { OrderStatusBadge } from "@/components/OrderStatusBadge";
-import { orderNumber } from "@/lib/orders";
+import {
+  OrderStatusBadge,
+  PaymentStatusBadge,
+} from "@/components/OrderStatusBadge";
+import { orderReference } from "@/lib/orders";
 import { strings } from "@/app/strings";
 import type { Order } from "@/lib/api/types";
 
@@ -44,6 +47,8 @@ export function OrderCard({ order }: { order: Order }) {
   const itemCount = order.items.reduce((sum, item) => sum + item.quantity, 0);
   const hidden = order.items.length - PREVIEW_ITEMS;
   const titleId = `order-${order.id}`;
+  const payment = order.payments?.[0];
+  const title = orderReference(order);
 
   return (
     <Card asChild sectioned padding="sm">
@@ -53,7 +58,7 @@ export function OrderCard({ order }: { order: Order }) {
           actions={<OrderStatusBadge status={order.status} />}
         >
           <CardTitle asChild>
-            <h2 id={titleId}>{t.number(orderNumber(order.id))}</h2>
+            <h2 id={titleId}>{title}</h2>
           </CardTitle>
           <CardDescription>
             {t.placedOn(formatDate(placed, "dateTime"))} ·{" "}
@@ -85,7 +90,22 @@ export function OrderCard({ order }: { order: Order }) {
                 <DataListValue>{shipTo}</DataListValue>
               </DataListItem>
             )}
+            <DataListItem>
+              <DataListLabel minWidth="6rem">{t.labels.payment}</DataListLabel>
+              <DataListValue>
+                {payment ? (
+                  <PaymentStatusBadge status={payment.status} />
+                ) : (
+                  t.detail.noPayment
+                )}
+              </DataListValue>
+            </DataListItem>
           </DataList>
+          {order.installationRequired ? (
+            <Text variant="body-3" foreground="muted">
+              {t.installationNote}
+            </Text>
+          ) : null}
           <Stack asChild gap={3}>
             <ul aria-label={strings.orders.detail.items}>
               {order.items.slice(0, PREVIEW_ITEMS).map((item) => (
@@ -115,7 +135,7 @@ export function OrderCard({ order }: { order: Order }) {
                 <ArrowRight />
               </Icon>
             }
-            aria-label={`${t.viewDetails}, ${t.number(orderNumber(order.id))}`}
+            aria-label={`${t.viewDetails}, ${title}`}
           >
             {t.viewDetails}
           </LinkButton>
